@@ -1,6 +1,16 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{widebar-notmine}[not my code, but I needed it for the widebar command]
 
+% --- How far to pull the bar down (keep under ~1pt) ---
+\newdimen\widebarlower
+\widebarlower=0.6pt
+\newbox\widebar@box
+\newcommand*\widebar@shave[1]{%
+  \setbox\widebar@box\hbox{$\m@th\macc@style#1$}%
+  \ht\widebar@box\dimexpr\ht\widebar@box-\widebarlower\relax
+  \ifdim\ht\widebar@box<\z@ \ht\widebar@box\z@\fi
+  \box\widebar@box}
+
 \let\save@mathaccent\mathaccent
 \newcommand*\if@single[3]{%
   \setbox0\hbox{${\mathaccent"0362{#1}}^H$}%
@@ -38,14 +48,14 @@
 %The bar will be shortened in the case \dimen@<0 !
     \rel@kern{0.6}\kern-\dimen@
     \if#31
-      \overline{\rel@kern{-0.6}\kern\dimen@\macc@nucleus\rel@kern{0.4}\kern\dimen@}%
+      \overline{\rel@kern{-0.6}\kern\dimen@\widebar@shave{\macc@nucleus}\rel@kern{0.4}\kern\dimen@}%
       \advance\dimen@0.4\dimexpr\macc@kerna
 %Place the combined final kern (-\dimen@) if it is >0 or if a superscript follows:
       \let\final@kern#2%
       \ifdim\dimen@<\z@ \let\final@kern1\fi
       \if\final@kern1 \kern-\dimen@\fi
     \else
-      \overline{\rel@kern{-0.6}\kern\dimen@#1}%
+      \overline{\rel@kern{-0.6}\kern\dimen@\widebar@shave{#1}}%
     \fi
   }%
   \macc@depth\@ne
