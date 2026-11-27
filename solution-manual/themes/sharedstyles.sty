@@ -22,6 +22,44 @@
 \every@math@size\expandafter{\the\every@math@size\my@lower@all@sups}
 \AtBeginDocument{\check@mathfonts\my@lower@all@sups}
 
+\newdimen\accentlower \accentlower=1pt
+\newcommand*\acc@lowerfont[1]{%
+    \ifcsname acc@done@\fontname#1\endcsname\else
+        \expandafter\gdef\csname acc@done@\fontname#1\endcsname{}%
+        \fontdimen5#1=\dimexpr\fontdimen5#1+\accentlower\relax
+    \fi}
+\newcommand*\acc@lowerall{%
+    \acc@lowerfont{\textfont3}%
+    \acc@lowerfont{\scriptfont3}%
+    \acc@lowerfont{\scriptscriptfont3}}
+\everymath\expandafter{\the\everymath\acc@lowerall}
+\everydisplay\expandafter{\the\everydisplay\acc@lowerall}
+
+% --- \widetilde on a single lowercase letter becomes \tilde ---
+\newif\ifacc@lower
+\newcommand*\acc@checklower[1]{%
+    \acc@lowerfalse
+    \if\relax\detokenize{#1}\relax\else                       % not empty
+        \if\relax\detokenize\expandafter{\@gobble#1}\relax      % exactly one token
+        \ifcat a\noexpand#1%                                  % a letter...
+            \ifnum\lccode`#1=`#1 \acc@lowertrue\fi              % ...that is lowercase
+        \else
+            \ifcat 0\noexpand#1%                                % an "other" char...
+            \ifnum`#1>`/ \ifnum`#1<`: \acc@lowertrue\fi\fi    % ...that is 0-9
+            \fi
+        \fi
+        \fi
+    \fi}
+
+\AtBeginDocument{%
+    \let\orig@widetilde\widetilde
+    \renewcommand*\widetilde[1]{\acc@checklower{#1}%
+        \ifacc@lower\tilde{#1}\else\orig@widetilde{#1}\fi}%
+    \let\orig@widehat\widehat
+    \renewcommand*\widehat[1]{\acc@checklower{#1}%
+        \ifacc@lower\hat{#1}\else\orig@widehat{#1}\fi}%
+}
+
 % Semidirect Product Fix
 
 \renewcommand{\sdp}{\mathbin{\mathpalette\sdp@\relax}}
