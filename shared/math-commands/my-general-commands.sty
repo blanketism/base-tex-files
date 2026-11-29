@@ -1,0 +1,37 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{my-general-commands}
+
+% General Macros
+
+\newcommand{\dd}{\mkern1mu\mathrm{d}}
+\RenewDocumentCommand{\emptyset}{}{\varnothing}
+\NewDocumentCommand{\ep}{}{\varepsilon}
+\NewCommandCopy{\fr}{\frac}
+\newcommand{\inv}{^{-1}}
+\newcommand{\mb}[1]{\mathbf{#1}}
+\renewcommand{\pmod}[1]{\mkern4mu(\operatorname{mod}\mkern3mu#1)}
+\NewDocumentCommand{\smallmat}{m}{(\begin{smallmatrix}#1\end{smallmatrix})}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\zp}{\ZZ^+}
+
+% Proof Elements
+
+\newcommand{\leftineq}{{\noindent\fbox{$\geq$}}~}
+\newcommand{\leftimp}{{\noindent\fbox{$\Leftarrow$}}~}
+\newcommand{\leftset}{{\noindent\fbox{$\supseteq$}}~}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\rightineq}{{\noindent\fbox{$\leq$}}~}
+\newcommand{\rightimp}{{\noindent\fbox{$\Rightarrow$}}~}
+\newcommand{\rightset}{{\noindent\fbox{$\subseteq$}}~}
+
+% Delimiters
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ip}{\langle}{\rangle}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiterX{\set}[1]{\lbrace}{\rbrace}{\def\setmid{\;\delimsize\vert\;}#1}
+
+\endinput
