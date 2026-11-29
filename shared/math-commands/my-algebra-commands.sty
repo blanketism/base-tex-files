@@ -1,40 +1,41 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{myalgebracommands}
+\ProvidesPackage{my-algebra-commands}
 
 % Linear Algebra Commands
 
-\newcommand{\lin}[1]{\lcal(#1)}
-\let\ip\gen
-\DeclareMathOperator{\colrank}{column\,rank}
+\DeclareMathOperator{\colrank}{column\mkern1mu rank}
 \DeclareMathOperator{\diag}{diag}
+\NewDocumentCommand{\lin}{m}{\LLL(#1)}
 \DeclareMathOperator{\nul}{null}
 \DeclareMathOperator{\range}{range}
 \DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator{\rowrank}{row\,rank}
+\DeclareMathOperator{\rowrank}{row\mkern1mu rank}
 \DeclareMathOperator{\spn}{span}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\volume}{volume}
 
 % Abstract Algebra Commands
 
-\newcommand{\intmod}[1][n]{\zbb/{#1}\zbb}
-\newcommand{\nsub}{\trianglelefteq}
-\newcommand{\sdp}{\rtimes}
-\newcommand{\unt}{^\times}
-\newcommand{\units}[1][n]{(\zbb/{#1}\zbb)\unt}
 \DeclareMathOperator{\aut}{Aut}
 \DeclareMathOperator{\cha}{char}
+\NewCommandCopy{\gen}{\ip}
 \DeclareMathOperator{\gl}{GL}
 \DeclareMathOperator{\hol}{Hol}
 \DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
 \DeclareMathOperator{\inn}{Inn}
+\NewDocumentCommand{\intmod}{O{n}}{\ZZ/{#1}\ZZ}
 \DeclareMathOperator{\lcm}{lcm}
+\NewCommandCopy{\nsub}{\trianglelefteq}
 \DeclareMathOperator{\orb}{Orb}
 \DeclareMathOperator{\out}{Out}
+\NewCommandCopy{\sdp}{\rtimes}
 \DeclareMathOperator{\SL}{SL}
 \DeclareMathOperator{\stab}{Stab}
-\newcommand\syl{\smash[b]{\operatorname{Syl}}}
+\newcommand{\syl}{\smash[b]{\operatorname{Syl}}}
 \DeclareMathOperator{\tor}{Tor}
+\newcommand{\unt}{^\times}
+\NewDocumentCommand{\units}{O{n}}{(\intmod[#1])\unt}
 \DeclareMathOperator{\ut}{UT}
 
 \endinput
