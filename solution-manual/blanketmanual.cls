@@ -15,7 +15,8 @@
 \ProcessOptions\relax
 
 \ifdefined\manual@theme\else
-    \ClassError{blanketmanual}{No theme specified.}{Please specify a theme using the 'axler' or 'dummit' option.}
+    \ClassError{blanketmanual}{No theme specified.}{Please specify a theme using the 'axler' or 'dummit' option.}%
+    \expandafter\endinput
 \fi
 
 % Page Settings
@@ -50,8 +51,10 @@
 
 % Loadings
 
-\RequirePackage{base}
+\RequirePackage{blanket-base}
 \RequirePackage{sharedstyles}
+\RequirePackage{blanket-exercises}
+\RequirePackage{blanket-solutions}
 \RequirePackage{\manual@theme}
 
 % Draft Mode
