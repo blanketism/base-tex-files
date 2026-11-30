@@ -1,6 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{blanket-base}
 
+% Loaded Packages
+
 \RequirePackage{mathtools}
 \RequirePackage{amssymb}
 \RequirePackage{amsthm}
@@ -13,18 +15,12 @@
 \RequirePackage{microtype}
 \RequirePackage{hyperref}
 
-\AtBeginDocument{\renewcommand{\bar}[1]{{\freemathoff\widebar{\freemathon#1}\hspace{0.5pt}{}}}}
-
-% Enumitem Settings
-
-\setlist{listparindent=\parindent, parsep = 0pt, itemsep = 0pt, topsep = 0pt, labelindent = 2em, labelsep = 0.5em}
-
 % Macro Packages
 
 \RequirePackage{my-general-commands}
-\RequirePackage{myfontcommands}
-\RequirePackage{myalgebracommands}
-\RequirePackage{mystatisticscommands}
-\RequirePackage{myanalysiscommands}
+\RequirePackage{my-font-commands}
+\RequirePackage{my-algebra-commands}
+\RequirePackage{my-statistics-commands}
+\RequirePackage{my-analysis-commands}
 
 \endinput
