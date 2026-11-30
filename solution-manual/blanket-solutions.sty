@@ -1,0 +1,35 @@
+% Solution Environments
+
+\renewcommand{\qedsymbol}{\ding{171}}
+
+\setlength{\fboxsep}{0.5ex}
+
+\setlist[enumerate, 1]{label=(\arabic*)}
+
+\newlist{subexercises}{enumerate}{2}
+\setlist[subexercises, 1]{label=(\alph*)}
+\setlist[subexercises, 2]{label=(\roman*)}
+
+\newlist{subsolutions}{enumerate}{2}
+\setlist[subsolutions, 1]{label=(\alph*)}
+\setlist[subsolutions, 2]{label=(\roman*)}
+
+\newcommand\sol@fixline{\leavevmode\par\vspace{-\parskip}}
+
+\NewDocumentEnvironment{sol}{}{%
+    \begin{proof}[Solution]%
+}{\end{proof}}
+
+\NewDocumentEnvironment{soliff}{}{%
+    \begin{sol}\sol@fixline%
+}{\end{sol}}
+
+\NewDocumentEnvironment{solenum}{}{%
+    \begin{sol}\sol@fixline%
+        \begin{subsolutions}%
+}{\qedhere\end{subsolutions}\end{sol}}
+
+\NewDocumentEnvironment{solitem}{}{%
+    \begin{sol}\sol@fixline%
+        \begin{itemize}%
+}{\qedhere\end{itemize}\end{sol}}

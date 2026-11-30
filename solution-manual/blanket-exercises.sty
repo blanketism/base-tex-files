@@ -1,0 +1,88 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-exercises}
+
+% Counter Settings
+
+\newcounter{exercount}[subsection]
+\newcounter{lemmacount}
+\newcommand{\exercountautorefname}{Exercise}
+\newcommand{\lemmacountautorefname}{Lemma}
+\renewcommand{\subsectionautorefname}{Section}
+
+\def\blanket@exerformat{\thesubsection.\arabic{exercount}}
+\renewcommand{\theexercount}{\blanket@exerformat}
+
+% Exercise Environment
+
+% Style
+
+\tcbset{axlerstripe/.code={\colorlet{axlerstripe}{#1}}}
+
+\tcbset{axlerexercise/.style={
+    enhanced,
+    toptitle=2pt,
+    bottomtitle=2pt,
+    arc=0pt,
+    drop fuzzy shadow southeast,
+    boxrule=0pt,
+    axlerstripe=basecolor,
+    borderline west={2.5pt}{0pt}{axlerstripe},
+    colframe = gray!16,
+    colback = White,
+    coltitle=black,
+    fonttitle=\bfseries
+}}
+
+\tcbset{specialexercise/.style={
+    axlerstripe=specialexstripe,
+    colframe=specialexheader,
+    colback=gray!3,
+}}
+
+% Environments
+
+\newtcbtheorem[use counter*=exercount]{exer}{Exercise}{axlerexercise}{ex}
+
+\newtcolorbox{apex}[1]{%
+    axlerexercise, axlerstripe=ForestGreen, colframe=Green!20,
+    title={Exercise \MakeUppercase{#1} \hyperref[ex:#1]{\ding{52}}},
+    label=apex:#1,
+    before upper={\ifcsdef{blanket@apex@#1}{{\let\label\@gobble\csuse{blanket@apex@#1}}\par}{}},
+}
+
+\newtcbtheorem[use counter=lemmacount]{lem}{Lemma}{
+    enhanced, frame hidden,
+    arc=3mm,
+    colframe=gray,
+    colback=white,
+    colbacktitle=basecolor!15!white,
+    fonttitle=\bfseries,
+    coltitle=black,
+    toptitle=2pt, bottomtitle=2pt,
+}{lem}
+
+\NewDocumentEnvironment{lemma}{m}{
+    \begin{lem}{}{#1}
+}{\end{lem}}
+
+\tcbset{blanket@thisexercise/.style={}}
+
+\newcommand{\apex@icon}[1]{\hyperref[apex:#1]{$+$}}
+
+\NewDocumentEnvironment{exercise}{s t! O{} m +b}{%
+    \csgdef{blanket@apex@#4}{#5}%
+    \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={specialexercise}}}%
+    \IfBooleanTF{#1}{%
+        \ifblank{#3}{\tcbset{blanket@thisexercise/.append style={separator sign none}}}{}%
+        \begin{exer}[blanket@thisexercise]{#3\ifblank{#3}{}{~}\apex@icon{#4}}{#4}%
+    }{%
+        \begin{exer}[blanket@thisexercise]{#3}{#4}%
+    }%
+    #5%
+    \end{exer}%
+}{}
+
+\newcommand{\exref}[1]{{\hypersetup{linkcolor=exerciseref}\textup{\autoref{ex:#1}}}}
+\newcommand{\appendixex}[1]{\begin{apex}{#1}\end{apex}}
+
+\endinput

@@ -6,66 +6,12 @@
 \RequirePackage{newpxtext}
 \RequirePackage{newpxmath}
 \RequirePackage{widebar-notmine}
+\RequirePackage{mynewpxfix}
+\RequirePackage{freemath}
+\freemathwhitelist{AA}
+\freemathwhitelist{SS}
 
-% Fixing Font Superscripts
-
-\newcommand*\my@supfactor{0.80}% < 1 lowers superscripts
-\def\mylower@sups#1{%
-    \expandafter\ifx\csname supsdone@\fontname#1\endcsname\relax
-        \global\expandafter\let\csname supsdone@\fontname#1\endcsname\@empty
-        \fontdimen13#1=\my@supfactor\fontdimen13#1%
-        \fontdimen14#1=\my@supfactor\fontdimen14#1%
-        \fontdimen15#1=\my@supfactor\fontdimen15#1%
-    \fi}
-\def\my@lower@all@sups{%
-    \mylower@sups{\textfont2}\mylower@sups{\scriptfont2}\mylower@sups{\scriptscriptfont2}}
-\every@math@size\expandafter{\the\every@math@size\my@lower@all@sups}
-\AtBeginDocument{\check@mathfonts\my@lower@all@sups}
-
-\newdimen\accentlower \accentlower=1pt
-\newcommand*\acc@lowerfont[1]{%
-    \ifcsname acc@done@\fontname#1\endcsname\else
-        \expandafter\gdef\csname acc@done@\fontname#1\endcsname{}%
-        \fontdimen5#1=\dimexpr\fontdimen5#1+\accentlower\relax
-    \fi}
-\newcommand*\acc@lowerall{%
-    \acc@lowerfont{\textfont3}%
-    \acc@lowerfont{\scriptfont3}%
-    \acc@lowerfont{\scriptscriptfont3}}
-\everymath\expandafter{\the\everymath\acc@lowerall}
-\everydisplay\expandafter{\the\everydisplay\acc@lowerall}
-
-% --- \widetilde on a single lowercase letter becomes \tilde ---
-\newif\ifacc@lower
-\newcommand*\acc@checklower[1]{%
-    \acc@lowerfalse
-    \if\relax\detokenize{#1}\relax\else                       % not empty
-        \if\relax\detokenize\expandafter{\@gobble#1}\relax      % exactly one token
-        \ifcat a\noexpand#1%                                  % a letter...
-            \ifnum\lccode`#1=`#1 \acc@lowertrue\fi              % ...that is lowercase
-        \else
-            \ifcat 0\noexpand#1%                                % an "other" char...
-            \ifnum`#1>`/ \ifnum`#1<`: \acc@lowertrue\fi\fi    % ...that is 0-9
-            \fi
-        \fi
-        \fi
-    \fi}
-
-\AtBeginDocument{%
-    \let\orig@widetilde\widetilde
-    \renewcommand*\widetilde[1]{\acc@checklower{#1}%
-        \ifacc@lower\tilde{#1}\else\orig@widetilde{#1}\fi}%
-    \let\orig@widehat\widehat
-    \renewcommand*\widehat[1]{\acc@checklower{#1}%
-        \ifacc@lower\hat{#1}\else\orig@widehat{#1}\fi}%
-}
-
-% Semidirect Product Fix
-
-\renewcommand{\sdp}{\mathbin{\mathpalette\sdp@\relax}}
-\newcommand{\sdp@}[2]{
-    \vcenter{\hbox{\scalebox{1}[1.3]{$\m@th#1\rtimes$}}}
-}
+\AtBeginDocument{\renewcommand{\bar}[1]{{\freemathoff\widebar{\freemathon#1}\hspace{0.5pt}{}}}}
 
 % Color Settings
 
@@ -88,119 +34,16 @@
     colorlinks=true,
     linkcolor=basecolor,
     urlcolor=red}
-\fancyfoot[R]{\hypersetup{linkcolor=basecolor}\hyperlink{clickabletoc}{Table of Contents}}
 
-% Counter Settings
-
-\newcounter{exercount}[subsection]
-\newcounter{lemmacount}
-\newcommand{\exercountautorefname}{Exercise}
-\newcommand{\lemmacountautorefname}{Lemma}
-\renewcommand{\subsectionautorefname}{Section}
-
-\def\blanket@exerformat{\thesubsection.\arabic{exercount}}
-\renewcommand{\theexercount}{\blanket@exerformat}
-
-% Exercise Environment
-
-% Style
-
-\tcbset{axlerstripe/.code={\colorlet{axlerstripe}{#1}}}
-
-\tcbset{axlerexercise/.style={
-    enhanced,
-    toptitle=2pt,
-    bottomtitle=2pt,
-    arc=0pt,
-    drop fuzzy shadow southeast,
-    boxrule=0pt,
-    axlerstripe=basecolor,
-    borderline west={2.5pt}{0pt}{axlerstripe},
-    colframe = gray!16,
-    colback = White,
-    coltitle=black,
-    fonttitle=\bfseries
-}}
-
-\tcbset{specialexercise/.style={
-    axlerstripe=specialexstripe,
-    colframe=specialexheader,
-    colback=gray!3,
-}}
-
-% Environments
-
-\newtcbtheorem[use counter*=exercount]{exer}{Exercise}{axlerexercise}{ex}
-
-\newtcolorbox{apex}[1]{%
-    axlerexercise, axlerstripe=ForestGreen, colframe=Green!20,
-    title={Exercise \MakeUppercase{#1} \hyperref[ex:#1]{\ding{52}}},
-    label=apex:#1,
-    before upper={\ifcsdef{blanket@apex@#1}{{\let\label\@gobble\csuse{blanket@apex@#1}}\par}{}},
+\fancyfoot[R]{
+    \hypersetup{linkcolor=basecolor}\hyperlink{clickabletoc}{Table of Contents}
 }
-
-\newtcbtheorem[use counter=lemmacount]{lem}{Lemma}{
-    enhanced, frame hidden,
-    arc=3mm,
-    colframe=gray,
-    colback=white,
-    colbacktitle=basecolor!15!white,
-    fonttitle=\bfseries,
-    coltitle=black,
-    toptitle=2pt, bottomtitle=2pt,
-}{lem}
-
-\NewDocumentEnvironment{lemma}{m}{
-    \begin{lem}{}{#1}
-}{\end{lem}}
-
-\tcbset{blanket@thisexercise/.style={}}
-
-\newcommand{\apex@icon}[1]{\hyperref[apex:#1]{\ding{52}}}
-
-\NewDocumentEnvironment{exercise}{s t! O{} m +b}{%
-    \csgdef{blanket@apex@#4}{#5}%
-    \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={specialexercise}}}%
-    \IfBooleanTF{#1}{%
-        \ifblank{#3}{\tcbset{blanket@thisexercise/.append style={separator sign none}}}{}%
-        \begin{exer}[blanket@thisexercise]{#3\ifblank{#3}{}{~}\apex@icon{#4}}{#4}%
-    }{%
-        \begin{exer}[blanket@thisexercise]{#3}{#4}%
-    }%
-    #5%
-    \end{exer}%
-}{}
-
-\newcommand{\exref}[1]{{\hypersetup{linkcolor=exerciseref}\textup{\autoref{ex:#1}}}}
-\newcommand{\appendixex}[1]{\begin{apex}{#1}\end{apex}}
-
-% Solution Environments
-
-\newcommand\sol@fixline{\leavevmode\par\vspace{-\parskip}}
-
-\NewDocumentEnvironment{sol}{}{%
-    \begin{proof}[\emph{\textbf{Solution.}}]%
-}{\end{proof}}
-
-\NewDocumentEnvironment{soliff}{}{%
-    \begin{sol}\sol@fixline%
-}{\end{sol}}
-
-\NewDocumentEnvironment{solenum}{}{%
-    \begin{sol}\sol@fixline%
-        \begin{subexercises}%
-}{\qedhere\end{subexercises}\end{sol}}
-
-\NewDocumentEnvironment{solitem}{}{%
-    \begin{sol}\sol@fixline%
-        \begin{itemize}%
-}{\qedhere\end{itemize}\end{sol}}
 
 % Shared Commands
 
-\newcommand{\hint}[1]{{\color{hintcolor}\textbf{\bookauthor~Hint.}}~\emph{#1}}
-\newcommand{\note}[1]{{\color{notecolor}\textbf{\bookauthor~Note.}}~\emph{#1}}
-\newcommand{\remark}[1]{{\color{remarkcolor}\textbf{Manual~Remark.}}~\emph{#1}}
+\newcommand{\hint}[1]{{\color{hintcolor}\textbf{\bookauthor~Hint.}}~{\em #1}}
+\newcommand{\note}[1]{{\color{notecolor}\textbf{\bookauthor~Note.}}~{\em #1}}
+\newcommand{\remark}[1]{{\color{remarkcolor}\textbf{Manual~Remark.}}~{\em #1}}
 \newcommand{\term}[1]{\textcolor{termcolor}{\textbf{\textup{#1}}}}
 
 \endinput
