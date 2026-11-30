@@ -33,7 +33,7 @@
 \pagecolor[HTML]{FFFDF7}
 
 \RequirePackage[nameinlink]{cleveref}
-\RequirePackage{notesenvs}
+\RequirePackage{blanket-notes}
 
 % Spacing Settings
 \nointerlineskip
