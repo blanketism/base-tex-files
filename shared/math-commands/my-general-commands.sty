@@ -4,13 +4,14 @@
 % General Macros
 
 \newcommand{\dd}{\mkern1mu\mathrm{d}}
-\RenewDocumentCommand{\emptyset}{}{\varnothing}
-\NewDocumentCommand{\ep}{}{\varepsilon}
+\AtBeginDocument{\RenewDocumentCommand{\emptyset}{}{\varnothing}} % after the font package
+\NewCommandCopy{\ep}{\varepsilon}
 \NewCommandCopy{\fr}{\frac}
 \newcommand{\inv}{^{-1}}
 \newcommand{\mb}[1]{\mathbf{#1}}
 \renewcommand{\pmod}[1]{\mkern4mu(\operatorname{mod}\mkern3mu#1)}
 \NewDocumentCommand{\smallmat}{m}{(\begin{smallmatrix}#1\end{smallmatrix})}
+\newcommand{\trans}{^{\top}}
 \newcommand{\wh}[1]{\widehat{#1}}
 \newcommand{\wt}[1]{\widetilde{#1}}
 \newcommand{\zp}{\ZZ^+}

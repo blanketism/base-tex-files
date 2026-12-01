@@ -1,8 +1,13 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-solutions}
+
 % Solution Environments
 
 \renewcommand{\qedsymbol}{\ding{171}}
 
 \setlength{\fboxsep}{0.5ex}
+
+\setlist{listparindent=\parindent, parsep = 0pt, itemsep = 0pt, topsep = 0pt, labelindent = 2em, labelsep = 0.5em}
 
 \setlist[enumerate, 1]{label=(\arabic*)}
 
@@ -33,3 +38,5 @@
     \begin{sol}\sol@fixline%
         \begin{itemize}%
 }{\qedhere\end{itemize}\end{sol}}
+
+\endinput

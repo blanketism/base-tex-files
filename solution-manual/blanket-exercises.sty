@@ -1,6 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{blanket-exercises}
 
+\RequirePackage{refcount}
+
 % Counter Settings
 
 \newcounter{exercount}[subsection]
@@ -41,14 +43,37 @@
 
 % Environments
 
-\newtcbtheorem[use counter*=exercount]{exer}{Exercise}{axlerexercise}{ex}
+\newtcbtheorem[use counter*=exercount]{exer}{Exercise}{axlerexercise, blanket label fix}{ex}
 
 \newtcolorbox{apex}[1]{%
     axlerexercise, axlerstripe=ForestGreen, colframe=Green!20,
     title={Exercise \MakeUppercase{#1} \hyperref[ex:#1]{\ding{52}}},
-    label=apex:#1,
-    before upper={\ifcsdef{blanket@apex@#1}{{\let\label\@gobble\csuse{blanket@apex@#1}}\par}{}},
+    phantomlabel=apex:#1,
+    before upper={\ifcsdef{blanket@apex@#1}{\blanket@replayexercise{#1}\par}{}},
 }
+
+% Re-typeset a stored exercise body in the appendix. Labels are dropped, and
+% equations get the same numbers as in the original (with their own hyperref
+% anchors) instead of fresh numbers. The section and subsection counters are
+% set back too, for themes whose equation numbers include them.
+\newcounter{blanket@savedeq}
+\newcounter{blanket@savedsec}
+\newcounter{blanket@savedsubsec}
+\newcommand{\blanket@replayexercise}[1]{{%
+    \let\label\@gobble
+    \let\label@in@display\@gobble % amsmath uses this inside displays
+    \setcounter{blanket@savedeq}{\value{equation}}%
+    \setcounter{blanket@savedsec}{\value{section}}%
+    \setcounter{blanket@savedsubsec}{\value{subsection}}%
+    \setcounter{equation}{\csuse{blanket@apex@eq@#1}}%
+    \setcounter{section}{\csuse{blanket@apex@sec@#1}}%
+    \setcounter{subsection}{\csuse{blanket@apex@subsec@#1}}%
+    \def\theHequation{apex.#1.\arabic{equation}}%
+    \csuse{blanket@apex@#1}%
+    \setcounter{equation}{\value{blanket@savedeq}}%
+    \setcounter{section}{\value{blanket@savedsec}}%
+    \setcounter{subsection}{\value{blanket@savedsubsec}}%
+}}
 
 \newtcbtheorem[use counter=lemmacount]{lem}{Lemma}{
     enhanced, frame hidden,
@@ -59,6 +84,7 @@
     fonttitle=\bfseries,
     coltitle=black,
     toptitle=2pt, bottomtitle=2pt,
+    blanket label fix,
 }{lem}
 
 \NewDocumentEnvironment{lemma}{m}{
@@ -67,22 +93,71 @@
 
 \tcbset{blanket@thisexercise/.style={}}
 
-\newcommand{\apex@icon}[1]{\hyperref[apex:#1]{$+$}}
+% The "+" only becomes a link once the appendix copy exists (from the
+% previous run), so a missing copy doesn't leave a dead link.
+\newcommand{\apex@icon}[1]{%
+    \ifcsdef{r@apex:#1}{\hyperref[apex:#1]{$+$}}{$+$}%
+}
 
-\NewDocumentEnvironment{exercise}{s t! O{} m +b}{%
-    \csgdef{blanket@apex@#4}{#5}%
+% Starred exercises are recorded so the end-of-document check can warn
+% about any that never got an \appendixex copy.
+\def\blanket@starredlist{}
+\newcommand{\blanket@markstarred}[1]{\listgadd\blanket@starredlist{#1}}
+
+% Usage: \begin{exercise}[*][!][Title]{key}. The * and ! flags may be given
+% in either order.
+\NewDocumentEnvironment{exercise}{s t! t* O{} m +b}{%
+    \csgdef{blanket@apex@#5}{#6}%
+    \csxdef{blanket@apex@eq@#5}{\the\value{equation}}%
+    \csxdef{blanket@apex@sec@#5}{\the\value{section}}%
+    \csxdef{blanket@apex@subsec@#5}{\the\value{subsection}}%
     \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={specialexercise}}}%
-    \IfBooleanTF{#1}{%
-        \ifblank{#3}{\tcbset{blanket@thisexercise/.append style={separator sign none}}}{}%
-        \begin{exer}[blanket@thisexercise]{#3\ifblank{#3}{}{~}\apex@icon{#4}}{#4}%
+    \IfBooleanTF{#1}{\@tempswatrue}{\IfBooleanTF{#3}{\@tempswatrue}{\@tempswafalse}}%
+    \if@tempswa\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+    {% starred: the icon goes after the title, so \nameref gets the bare title
+        \blanket@markstarred{#5}%
+        \begin{exer}[blanket@thisexercise, after title={~\apex@icon{#5}}]{#4}{#5}%
     }{%
-        \begin{exer}[blanket@thisexercise]{#3}{#4}%
+        \begin{exer}[blanket@thisexercise]{#4}{#5}%
     }%
-    #5%
+    #6%
     \end{exer}%
 }{}
 
-\newcommand{\exref}[1]{{\hypersetup{linkcolor=exerciseref}\textup{\autoref{ex:#1}}}}
-\newcommand{\appendixex}[1]{\begin{apex}{#1}\end{apex}}
+% Robust so it can be used in headings; in PDF bookmarks it becomes plain text.
+\NewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exerciseref}\textup{\autoref{ex:#1}}}}
+\pdfstringdefDisableCommands{\def\exref#1{Exercise \getrefnumber{ex:#1}}}
+\ExplSyntaxOn
+% Keep running heads from upper-casing the label key.
+\tl_put_right:Nn \l_text_case_exclude_arg_tl { \exref }
+\ExplSyntaxOff
+
+% \appendixex{key}: copy an earlier exercise into the appendix. Warns instead
+% of printing an empty box when the exercise isn't defined yet, and skips a
+% second copy of the same exercise.
+\newcommand{\appendixex}[1]{%
+    \ifcsdef{blanket@apex@#1}{%
+        \ifcsdef{blanket@apex@used@#1}{%
+            \PackageWarning{blanket-exercises}{%
+                Exercise `#1' is already in the appendix;\MessageBreak
+                skipping this second copy}%
+        }{%
+            \csgdef{blanket@apex@used@#1}{}%
+            \begin{apex}{#1}\end{apex}%
+        }%
+    }{%
+        \PackageWarning{blanket-exercises}{%
+            No exercise `#1' before this point.\MessageBreak
+            \string\appendixex\space must come after the exercise}%
+    }%
+}
+
+\newcommand{\blanket@checkstarred}[1]{%
+    \ifcsdef{blanket@apex@used@#1}{}{%
+        \PackageWarningNoLine{blanket-exercises}{%
+            Starred exercise `#1' has no \string\appendixex\space copy}%
+    }%
+}
+\AtEndDocument{\forlistloop\blanket@checkstarred\blanket@starredlist}
 
 \endinput

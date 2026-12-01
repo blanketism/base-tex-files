@@ -1,0 +1,29 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-layout}
+
+% Page layout shared by blanketmanual.cls and mynotes.cls.
+% Load right after \LoadClass.
+
+% Page Settings
+
+\raggedbottom
+\RequirePackage[margin = 1in, headheight = 15pt]{geometry}
+
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RE]{\rightmark}
+\fancyhead[RO]{\leftmark}
+\fancyfoot[C]{\thepage}
+
+% Table of Contents Settings
+
+\renewcommand{\@pnumwidth}{2.7em}
+\renewcommand{\@tocrmarg}{3.7em}
+
+% General Spacing Settings
+
+\setlength{\parindent}{1.5em}
+\setlength{\jot}{0.25ex}
+
+\endinput

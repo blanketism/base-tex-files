@@ -73,21 +73,22 @@
         \fi\fi\fi
     \fi}
 
+% Robust (\RenewDocumentCommand) so they survive section titles and the ToC.
 \AtBeginDocument{%
     \NewCommandCopy\orig@widetilde\widetilde
-    \renewcommand*\widetilde[1]{\acc@checklower{#1}%
+    \RenewDocumentCommand\widetilde{m}{\acc@checklower{#1}%
         \ifacc@lower\tilde{#1}\else\orig@widetilde{#1}\fi}%
     \NewCommandCopy\orig@widehat\widehat
-    \renewcommand*\widehat[1]{\acc@checklower{#1}%
+    \RenewDocumentCommand\widehat{m}{\acc@checklower{#1}%
         \ifacc@lower\hat{#1}\else\orig@widehat{#1}\fi}%
 }
 
 % Semidirect Product Fix
 
 \NewCommandCopy{\blanket@newpx@rtimes}{\rtimes}
-\RenewDocumentCommand{\rtimes}{}{\mathbin{\mathpalette\blanket@newpx@rtimes\relax}}
 \newcommand{\blanket@newpx@custom@rtimes}[2]{%
     \vcenter{\hbox{\scalebox{1}[1.3]{$\m@th#1\blanket@newpx@rtimes$}}}%
 }
+\RenewDocumentCommand{\rtimes}{}{\mathbin{\mathpalette\blanket@newpx@custom@rtimes\relax}}
 
 \endinput

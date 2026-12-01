@@ -4,7 +4,6 @@
 % Loaded Packages
 
 \RequirePackage{mathtools}
-\RequirePackage{amssymb}
 \RequirePackage{amsthm}
 \RequirePackage{etoolbox}
 \RequirePackage[dvipsnames]{xcolor}
@@ -22,5 +21,53 @@
 \RequirePackage{my-algebra-commands}
 \RequirePackage{my-statistics-commands}
 \RequirePackage{my-analysis-commands}
+
+% Labels Inside Numbered Boxes
+%
+% tcolorbox steps a box's counter inside a group that ends before the body,
+% so a \label written in the body would pick up the section's number. The
+% `blanket label fix' style saves the box's label data when the counter is
+% stepped and restores it at the start of the body (keeping the box's
+% cleveref type, if it has one).
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \blanket@savelabel
+  {
+    \cs_gset_eq:NN \blanket@saved@currentlabel \@currentlabel
+    \cs_if_exist:NT \cref@currentlabel
+      { \cs_gset_eq:NN \blanket@saved@creflabel \cref@currentlabel }
+  }
+\cs_new_protected:Npn \blanket@restorelabel
+  {
+    \cs_set_eq:NN \@currentlabel \blanket@saved@currentlabel
+    \cs_if_exist:NT \cref@currentlabel
+      {
+        \cs_set_eq:NN \cref@currentlabel \blanket@saved@creflabel
+        \quark_if_nil:NF \l__tcobox_kv_labeltype_tl
+          {
+            \protected@edef \cref@currentlabel
+              {
+                \exp_after:wN \cref@override@label@type
+                  \cref@currentlabel \@nil { \l__tcobox_kv_labeltype_tl }
+              }
+          }
+      }
+  }
+\ExplSyntaxOff
+
+\tcbset{blanket label fix/.style={
+    phantom={\blanket@savelabel},
+    before upper={\blanket@restorelabel},
+}}
+
+% Bookmark-safe versions of accent macros (the PDF outline can't show accents)
+
+\pdfstringdefDisableCommands{%
+    \def\bar#1{#1}%
+    \def\widehat#1{#1}%
+    \def\widetilde#1{#1}%
+    \def\wh#1{#1}%
+    \def\wt#1{#1}%
+}
 
 \endinput

@@ -2,6 +2,7 @@
 \ProvidesClass{blanketmanual}
 
 % Options
+
 \newif\if@blanketdraft
 \@blanketdraftfalse
 
@@ -15,39 +16,16 @@
 \ProcessOptions\relax
 
 \ifdefined\manual@theme\else
-    \ClassError{blanketmanual}{No theme specified.}{Please specify a theme using the 'axler' or 'dummit' option.}%
-    \expandafter\endinput
+    \ClassError{blanketmanual}{No theme specified}%
+        {Use the 'axler' or 'dummit' class option.\MessageBreak
+        Continuing with the axler theme.}%
+    \def\manual@theme{axlerstyle}%
 \fi
 
 % Page Settings
 
 \LoadClass[9pt, twoside]{extarticle}
-\raggedbottom
-\RequirePackage[margin = 1in]{geometry}
-
-\RequirePackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[RE]{\rightmark}
-\fancyhead[RO]{\leftmark}
-\fancyfoot[C]{\thepage}
-
-% Spacing Settings
-
-% Table of Contents Settings
-
-\renewcommand{\@pnumwidth}{2.7em}
-\renewcommand{\@tocrmarg}{3.7em}
-
-% General Spacing Settings
-
-\setlength{\parindent}{1.5em}
-\setlength{\jot}{0.25ex}
-
-% Page Header Settings
-
-\setlength{\headheight}{15pt}
-\addtolength{\topmargin}{-3.0pt}
+\RequirePackage{blanket-layout}
 
 % Loadings
 
@@ -63,3 +41,5 @@
     \nofiles
     \tcbstartdraftmode
 \fi
+
+\endinput

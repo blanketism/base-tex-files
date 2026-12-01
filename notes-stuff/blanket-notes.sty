@@ -57,10 +57,14 @@
     }
 }
 
-\newcommand{\notes@resultnum}{\csname thetcb@cnt@theo\endcsname}
-
+% Each result records its own number (globally, per kind) so a later
+% pf[<kind>] can say "Proof of <that number>".
 \newcommand{\notes@newresult}[6][use counter from=theo]{%
-    \newtcbtheorem[#1, crefname={#4}{#5}]{#3}{\notes@title{#6}{#4}}{lightenv={#3color}}{#3}%
+    \newtcbtheorem[#1, crefname={#4}{#5}]{#3}{\notes@title{#6}{#4}}{%
+        lightenv={#3color},
+        blanket label fix,
+        phantom={\csxdef{notes@last@#3}{\thetcbcounter}},
+    }{#3}%
     \csdef{pfsym@#3}{#6}%
     \NewDocumentEnvironment{#2}{O{}}%
         {\begin{#3}{##1}{\thetcbcounter}}%
@@ -109,14 +113,21 @@
     {\begin{ex}}
 }{\end{ex}}
 
+% pf[<kind>]: "Proof of <number>" in the kind's color, where the number is
+% the most recent result of that kind (theo, prop, cor, lem).
 \NewDocumentEnvironment{pf}{O{}}{
     \ifcsdef{pfsym@#1}{
-        \newcommand{\myheader}{\textcolor{#1color}{Proof of \notes@resultnum}}
         \renewcommand{\qedsymbol}{\textcolor{#1color}{\csuse{pfsym@#1}}}
+        \ifcsdef{notes@last@#1}{
+            \def\notes@pfheader{\textcolor{#1color}{Proof of \csuse{notes@last@#1}}}
+        }{
+            \PackageWarning{blanket-notes}{pf[#1] used before any #1 environment}
+            \def\notes@pfheader{\textcolor{#1color}{Proof}}
+        }
     }{
-        \newcommand{\myheader}{\textcolor{black}{Proof}}
+        \def\notes@pfheader{\textcolor{black}{Proof}}
     }
-    \begin{proof}[\myheader]
+    \begin{proof}[\notes@pfheader]
 }{
     \end{proof}
 }
@@ -129,3 +140,5 @@
         \qedhere\end{enumerate}
     \end{proof}
 }
+
+\endinput
