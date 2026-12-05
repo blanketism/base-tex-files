@@ -1,7 +1,19 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-base}
+\ProvidesPackage{blanket-base}[2026/12/05 v1.0 Core packages and fixes shared by the manuals and notes]
+
+% Options for .cls Files
+%
+% Class options are passed to every package that declares the same option,
+% so `draft' given to either class lands here.
+
+\newif\if@blanket@draft
+\DeclareOption{draft}{\@blanket@drafttrue}
+\ProcessOptions\relax
 
 % Loaded Packages
+%
+% The math macro packages are not loaded here: each class loads its fonts
+% first and then blanket-math, so the macros see the final font commands.
 
 \RequirePackage{mathtools}
 \RequirePackage{amsthm}
@@ -9,18 +21,16 @@
 \RequirePackage[dvipsnames]{xcolor}
 \RequirePackage[skins, theorems]{tcolorbox}
 \usetikzlibrary{arrows.meta, positioning, shadows, shapes.geometric, calc}
-\RequirePackage{enumitem}
 \RequirePackage{pifont}
 \RequirePackage{microtype}
 \RequirePackage{hyperref}
 
-% Macro Packages
+% Draft Mode
 
-\RequirePackage{my-general-commands}
-\RequirePackage{my-font-commands}
-\RequirePackage{my-algebra-commands}
-\RequirePackage{my-statistics-commands}
-\RequirePackage{my-analysis-commands}
+\if@blanket@draft
+    \nofiles
+    \tcbstartdraftmode
+\fi
 
 % Labels Inside Numbered Boxes
 %
@@ -29,6 +39,10 @@
 % `blanket label fix' style saves the box's label data when the counter is
 % stepped and restores it at the start of the body (keeping the box's
 % cleveref type, if it has one).
+%
+% Caution: this reads \l__tcobox_kv_labeltype_tl, a private tcolorbox
+% variable. A tcolorbox update can rename it; if cleveref names for boxes
+% break after a TeX Live update, check here first.
 
 \ExplSyntaxOn
 \cs_new_protected:Npn \blanket@savelabel

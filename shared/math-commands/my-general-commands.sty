@@ -1,10 +1,18 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{my-general-commands}
+\ProvidesPackage{my-general-commands}[2026/12/05 v1.0 General math macros]
+
+% Load after the font packages (blanket-math does this).
+
+% Phi Swap: \phi gives the curly form, \varphi the straight one
+
+\let\oldphi\phi
+\let\phi\varphi
+\let\varphi\oldphi
 
 % General Macros
 
 \newcommand{\dd}{\mkern1mu\mathrm{d}}
-\AtBeginDocument{\RenewDocumentCommand{\emptyset}{}{\varnothing}} % after the font package
+\RenewDocumentCommand{\emptyset}{}{\varnothing}
 \NewCommandCopy{\ep}{\varepsilon}
 \NewCommandCopy{\fr}{\frac}
 \newcommand{\inv}{^{-1}}
@@ -18,12 +26,19 @@
 
 % Proof Elements
 
-\newcommand{\leftineq}{{\noindent\fbox{$\geq$}}~}
-\newcommand{\leftimp}{{\noindent\fbox{$\Leftarrow$}}~}
-\newcommand{\leftset}{{\noindent\fbox{$\supseteq$}}~}
-\newcommand{\rightineq}{{\noindent\fbox{$\leq$}}~}
-\newcommand{\rightimp}{{\noindent\fbox{$\Rightarrow$}}~}
-\newcommand{\rightset}{{\noindent\fbox{$\subseteq$}}~}
+% Padding is fixed here, in the preamble, so it matches the manuals' old
+% global \fboxsep exactly (0.5ex of the preamble's default font).
+\newdimen\blanket@proofboxsep
+\setlength{\blanket@proofboxsep}{0.5ex}
+\newcommand{\blanket@proofbox}[1]{%
+    {\noindent\fboxsep=\blanket@proofboxsep\fbox{$#1$}}~%
+}
+\newcommand{\leftineq}{\blanket@proofbox{\geq}}
+\newcommand{\leftimp}{\blanket@proofbox{\Leftarrow}}
+\newcommand{\leftset}{\blanket@proofbox{\supseteq}}
+\newcommand{\rightineq}{\blanket@proofbox{\leq}}
+\newcommand{\rightimp}{\blanket@proofbox{\Rightarrow}}
+\newcommand{\rightset}{\blanket@proofbox{\subseteq}}
 
 % Delimiters
 

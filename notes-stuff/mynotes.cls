@@ -1,15 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{mynotes}
+\ProvidesClass{mynotes}[2026/12/05 v1.0 Notes class]
 
 % Options
 
-\newif\if@notesdraft
-\@notesdraftfalse
-
-\DeclareOption{draft}{%
-    \@notesdrafttrue
-    \PassOptionsToClass{draft}{extarticle}%
-}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{extarticle}}
 \ProcessOptions\relax
 
@@ -18,22 +11,14 @@
 \LoadClass[10pt, twoside]{extarticle}
 \RequirePackage{blanket-layout}
 
-% Loadings
+% Loadings (fonts before the math macros)
 
 \RequirePackage{blanket-base}
 \RequirePackage{notomath}
 \RequirePackage[T1]{fontenc}
-
-\pagecolor[HTML]{FFFDF7}
+\RequirePackage{blanket-math}
 
 \RequirePackage[nameinlink]{cleveref}
 \RequirePackage{blanket-notes}
-
-% Draft Mode
-
-\if@notesdraft
-    \nofiles
-    \tcbstartdraftmode
-\fi
 
 \endinput

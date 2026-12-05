@@ -1,5 +1,12 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-notes}
+\ProvidesPackage{blanket-notes}[2026/12/05 v1.0 Environments and colors for notes]
+
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{pifont}
+\RequirePackage{tcolorbox}
+\RequirePackage{hyperref}
 
 % Color Settings
 
@@ -12,9 +19,7 @@
 \definecolor{notecolor}{HTML}{717182}
 \definecolor{mylinkcolor}{HTML}{2655FF}
 
-% Enumitem Settings
-
-\setlist{listparindent=\parindent, parsep = 0pt, itemsep = 0pt, topsep = 0pt, labelindent = 2em, labelsep = 0.5em}
+\pagecolor[HTML]{FFFDF7}
 
 % ToC Settings
 
@@ -33,9 +38,11 @@
 
 \newcommand{\note}{\noindent{\textcolor{notecolor}{\ding{45}~\textbf{Note.}~}}}
 
-\newcommand{\notes@title}[2]{\smash{#1}\hspace{0.4em}#2}
+\newcommand{\blanket@notes@title}[2]{\smash{#1}\hspace{0.4em}#2}
 
-\newcommand{\notes@leftstrip}{%
+% Caution: \kvtcb@left@rule is a tcolorbox internal. If the left strip
+% breaks after a TeX Live update, check here first.
+\newcommand{\blanket@notes@leftstrip}{%
     \pgfpathrectangle{\pgfpointorigin}%
         {\pgfqpoint{\dimexpr\kvtcb@left@rule+0.5pt\relax}{\tcb@height}}%
     \pgfsetfillcolor{tcbcolframe}%
@@ -46,7 +53,7 @@
     lightenv/.style={
         sharp corners,
         boxrule=0pt, leftrule=2pt, colframe=#1,
-        frame engine=freelance, frame code=\notes@leftstrip,
+        frame engine=freelance, frame code=\blanket@notes@leftstrip,
         colback=#1!8,
         attach title to upper={\par\noindent},
         left=7.5pt, right=7.5pt, top=5pt, bottom=5pt,
@@ -59,13 +66,13 @@
 
 % Each result records its own number (globally, per kind) so a later
 % pf[<kind>] can say "Proof of <that number>".
-\newcommand{\notes@newresult}[6][use counter from=theo]{%
-    \newtcbtheorem[#1, crefname={#4}{#5}]{#3}{\notes@title{#6}{#4}}{%
+\newcommand{\blanket@notes@newresult}[6][use counter from=theo]{%
+    \newtcbtheorem[#1, crefname={#4}{#5}]{#3}{\blanket@notes@title{#6}{#4}}{%
         lightenv={#3color},
         blanket label fix,
-        phantom={\csxdef{notes@last@#3}{\thetcbcounter}},
+        phantom={\csxdef{blanket@notes@last@#3}{\thetcbcounter}},
     }{#3}%
-    \csdef{pfsym@#3}{#6}%
+    \csdef{blanket@notes@pfsym@#3}{#6}%
     \NewDocumentEnvironment{#2}{O{}}%
         {\begin{#3}{##1}{\thetcbcounter}}%
         {\end{#3}}%
@@ -73,10 +80,10 @@
 
 % Environment Definitions (theorem must come first: it owns the counter)
 
-\notes@newresult[number within=section]{theorem}{theo}{Theorem}{Theorems}{\ding{170}}
-\notes@newresult{proposition}{prop}{Proposition}{Propositions}{\ding{168}}
-\notes@newresult{corollary}{cor}{Corollary}{Corollaries}{\ding{171}}
-\notes@newresult{lemma}{lem}{Lemma}{Lemmas}{\ding{70}}
+\blanket@notes@newresult[number within=section]{theorem}{theo}{Theorem}{Theorems}{\ding{170}}
+\blanket@notes@newresult{proposition}{prop}{Proposition}{Propositions}{\ding{168}}
+\blanket@notes@newresult{corollary}{cor}{Corollary}{Corollaries}{\ding{171}}
+\blanket@notes@newresult{lemma}{lem}{Lemma}{Lemmas}{\ding{70}}
 
 % Example and Note Settings
 
@@ -116,18 +123,18 @@
 % pf[<kind>]: "Proof of <number>" in the kind's color, where the number is
 % the most recent result of that kind (theo, prop, cor, lem).
 \NewDocumentEnvironment{pf}{O{}}{
-    \ifcsdef{pfsym@#1}{
-        \renewcommand{\qedsymbol}{\textcolor{#1color}{\csuse{pfsym@#1}}}
-        \ifcsdef{notes@last@#1}{
-            \def\notes@pfheader{\textcolor{#1color}{Proof of \csuse{notes@last@#1}}}
+    \ifcsdef{blanket@notes@pfsym@#1}{
+        \renewcommand{\qedsymbol}{\textcolor{#1color}{\csuse{blanket@notes@pfsym@#1}}}
+        \ifcsdef{blanket@notes@last@#1}{
+            \def\blanket@notes@pfheader{\textcolor{#1color}{Proof of \csuse{blanket@notes@last@#1}}}
         }{
             \PackageWarning{blanket-notes}{pf[#1] used before any #1 environment}
-            \def\notes@pfheader{\textcolor{#1color}{Proof}}
+            \def\blanket@notes@pfheader{\textcolor{#1color}{Proof}}
         }
     }{
-        \def\notes@pfheader{\textcolor{black}{Proof}}
+        \def\blanket@notes@pfheader{\textcolor{black}{Proof}}
     }
-    \begin{proof}[\notes@pfheader]
+    \begin{proof}[\blanket@notes@pfheader]
 }{
     \end{proof}
 }

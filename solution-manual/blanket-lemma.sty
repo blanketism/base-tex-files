@@ -1,0 +1,29 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-lemma}[2026/12/05 v1.0 Lemma boxes for the solutions manuals]
+
+\RequirePackage{tcolorbox}
+
+% Counter Settings
+
+\newcounter{lemmacount}
+\newcommand{\lemmacountautorefname}{Lemma}
+
+% Lemma Environment
+
+\newtcbtheorem[use counter=lemmacount]{lem}{Lemma}{
+    enhanced, frame hidden,
+    arc=3mm,
+    colframe=gray,
+    colback=white,
+    colbacktitle=basecolor!15!white,
+    fonttitle=\bfseries,
+    coltitle=black,
+    toptitle=2pt, bottomtitle=2pt,
+    blanket label fix,
+}{lem}
+
+\NewDocumentEnvironment{lemma}{m}{
+    \begin{lem}{}{#1}
+}{\end{lem}}
+
+\endinput

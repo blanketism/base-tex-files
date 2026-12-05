@@ -1,0 +1,17 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-fonts}[2026/12/05 v1.0 Fonts for the solutions manuals]
+
+% Load before blanket-math, so the macros see these font commands.
+
+\RequirePackage{newpxtext}
+\RequirePackage{newpxmath}
+\RequirePackage{widebar-notmine}
+\RequirePackage{mynewpxfix}
+\RequirePackage{freemath}
+\freemathwhitelist{AA}
+\freemathwhitelist{SS}
+
+\newcommand{\blanket@bar@plain}[1]{{\freemathoff\widebar{\freemathon#1}}\hspace{0.3pt}{}}
+\AtBeginDocument{\RenewDocumentCommand{\bar}{m}{\blanket@bar@plain{#1}}}
+
+\endinput

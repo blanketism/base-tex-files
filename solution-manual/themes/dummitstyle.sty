@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{dummitstyle}
+\ProvidesPackage{dummitstyle}[2026/12/05 v1.0 Settings for the Dummit and Foote manual]
 
 % Manual Settings
 
@@ -17,9 +17,10 @@
 % Cycles Command
 
 \ExplSyntaxOn
+\seq_new:N \l__blanket_cyc_seq
 \NewDocumentCommand{\cyc}{m}{
-    \seq_set_split:Nnn \l_tmpa_seq { ~ } {#1}
-    ( \seq_use:Nn \l_tmpa_seq {\ } )
+    \seq_set_split:Nnn \l__blanket_cyc_seq { ~ } {#1}
+    ( \seq_use:Nn \l__blanket_cyc_seq {\ } )
 }
 \ExplSyntaxOff
 

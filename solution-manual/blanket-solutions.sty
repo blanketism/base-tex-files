@@ -1,42 +1,51 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-solutions}
+\ProvidesPackage{blanket-solutions}[2026/12/05 v1.0 Solution environments]
 
-% Solution Environments
+\RequirePackage{amsthm}
+\RequirePackage{enumitem}
+\RequirePackage{pifont}
+
+% General Settings
 
 \renewcommand{\qedsymbol}{\ding{171}}
 
+% For any \fbox or \boxed in the manuals. The proof-element boxes
+% (\leftimp etc.) set their own padding and don't depend on this.
 \setlength{\fboxsep}{0.5ex}
 
-\setlist{listparindent=\parindent, parsep = 0pt, itemsep = 0pt, topsep = 0pt, labelindent = 2em, labelsep = 0.5em}
+% Lists
 
 \setlist[enumerate, 1]{label=(\arabic*)}
-
-\newlist{subexercises}{enumerate}{2}
-\setlist[subexercises, 1]{label=(\alph*)}
-\setlist[subexercises, 2]{label=(\roman*)}
 
 \newlist{subsolutions}{enumerate}{2}
 \setlist[subsolutions, 1]{label=(\alph*)}
 \setlist[subsolutions, 2]{label=(\roman*)}
 
-\newcommand\sol@fixline{\leavevmode\par\vspace{-\parskip}}
+% Solution Environments
+
+\newcommand\blanket@solfixline{\leavevmode\par\vspace{-\parskip}}
 
 \NewDocumentEnvironment{sol}{}{%
     \begin{proof}[Solution]%
 }{\end{proof}}
 
 \NewDocumentEnvironment{soliff}{}{%
-    \begin{sol}\sol@fixline%
+    \begin{sol}\blanket@solfixline%
 }{\end{sol}}
 
 \NewDocumentEnvironment{solenum}{}{%
-    \begin{sol}\sol@fixline%
+    \begin{sol}\blanket@solfixline%
         \begin{subsolutions}%
 }{\qedhere\end{subsolutions}\end{sol}}
 
 \NewDocumentEnvironment{solitem}{}{%
-    \begin{sol}\sol@fixline%
+    \begin{sol}\blanket@solfixline%
         \begin{itemize}%
 }{\qedhere\end{itemize}\end{sol}}
+
+% Solution Elements
+
+\newcommand{\remark}[1]{{\color{remarkcolor}\textbf{Manual~Remark.}}~{\em #1}}
+\newcommand{\term}[1]{\textcolor{termcolor}{\textbf{\textup{#1}}}}
 
 \endinput

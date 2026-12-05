@@ -1,25 +1,18 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{blanketmanual}
+\ProvidesClass{blanketmanual}[2026/12/05 v1.0 Solutions manual class]
 
 % Options
 
-\newif\if@blanketdraft
-\@blanketdraftfalse
-
-\DeclareOption{axler}{\def\manual@theme{axlerstyle}}
-\DeclareOption{dummit}{\def\manual@theme{dummitstyle}}
-\DeclareOption{draft}{%
-    \@blanketdrafttrue
-    \PassOptionsToClass{draft}{extarticle}%
-}
+\DeclareOption{axler}{\def\blanket@theme{axlerstyle}}
+\DeclareOption{dummit}{\def\blanket@theme{dummitstyle}}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{extarticle}}
 \ProcessOptions\relax
 
-\ifdefined\manual@theme\else
+\ifdefined\blanket@theme\else
     \ClassError{blanketmanual}{No theme specified}%
         {Use the 'axler' or 'dummit' class option.\MessageBreak
         Continuing with the axler theme.}%
-    \def\manual@theme{axlerstyle}%
+    \def\blanket@theme{axlerstyle}%
 \fi
 
 % Page Settings
@@ -27,19 +20,15 @@
 \LoadClass[9pt, twoside]{extarticle}
 \RequirePackage{blanket-layout}
 
-% Loadings
+% Loadings (fonts before the math macros)
 
 \RequirePackage{blanket-base}
 \RequirePackage{sharedstyles}
+\RequirePackage{blanket-math}
 \RequirePackage{blanket-exercises}
+\RequirePackage{blanket-appendix}
+\RequirePackage{blanket-lemma}
 \RequirePackage{blanket-solutions}
-\RequirePackage{\manual@theme}
-
-% Draft Mode
-
-\if@blanketdraft
-    \nofiles
-    \tcbstartdraftmode
-\fi
+\RequirePackage{\blanket@theme}
 
 \endinput
