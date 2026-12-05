@@ -5,15 +5,6 @@
 
 \newcommand{\bookauthor}{D\&F}
 
-% Command Changes
-
-\renewcommand{\hint}[1]{\textcolor{hintcolor}{[#1]}}
-\renewcommand{\note}[1]{{(#1)}}
-
-% Counter Settings
-
-\counterwithin{equation}{section}
-
 % Cycles Command
 
 \ExplSyntaxOn
@@ -23,5 +14,84 @@
     ( \seq_use:Nn \l__blanket_cyc_seq {\ } )
 }
 \ExplSyntaxOff
+
+% Solution Headings
+%
+% This manual has no exercise statements: each solution's heading carries
+% the book number. Usage: \begin{sol}[*][!][Title]{#.#.#}, flags in either
+% order; soliff, solenum and solitem take the same arguments.
+%   !  special exercise: heading in the special color
+%   *  has an alternate solution in the appendix: a dagger links to it
+% Appendix entries use altsol[Contributor]{#.#.#}, whose green heading links back.
+
+\RequirePackage{blanket-appendix} % \blanket@markstarred, starred-copy check
+
+% #1 color, #2 number, #3 marks after the number, #4 a macro holding the
+% title (\@empty for none)
+\newcommand{\blanket@dnf@heading}[4]{%
+    \textcolor{#1}{\bfseries #2#3\ifx#4\@empty\else\ (#4)\fi.}%
+}
+
+% The dagger only becomes a link once the appendix copy exists (from the
+% previous run), so a missing copy doesn't leave a dead link.
+\newcommand{\blanket@dnf@dagger}[1]{%
+    \textsuperscript{\ifcsdef{r@apex:#1}{\hyperref[apex:#1]{$\dagger$}}{$\dagger$}}%
+}
+
+% #1 star, #2 !, #3 *, #4 title, #5 key
+\NewDocumentCommand{\blanket@dnf@begin}{m m m m m}{%
+    \phantomsection\def\@currentlabel{#5}\label{ex:#5}%
+    \IfBooleanTF{#1}{\@tempswatrue}{\IfBooleanTF{#3}{\@tempswatrue}{\@tempswafalse}}%
+    \IfValueTF{#4}{\def\blanket@dnf@title{#4}}{\let\blanket@dnf@title\@empty}%
+    \if@tempswa
+        \blanket@markstarred{#5}%
+        \def\blanket@dnf@marks{\blanket@dnf@dagger{#5}}%
+    \else
+        \let\blanket@dnf@marks\@empty
+    \fi
+    \begin{proof}[\blanket@dnf@heading
+        {\IfBooleanTF{#2}{specialexstripe}{black}}{#5}{\blanket@dnf@marks}{\blanket@dnf@title}]%
+}
+
+\RenewDocumentEnvironment{sol}{s t! t* o m}
+    {\blanket@dnf@begin{#1}{#2}{#3}{#4}{#5}}
+    {\end{proof}}
+
+\RenewDocumentEnvironment{soliff}{s t! t* o m}
+    {\blanket@dnf@begin{#1}{#2}{#3}{#4}{#5}\blanket@solfixline}
+    {\end{proof}}
+
+\RenewDocumentEnvironment{solenum}{s t! t* o m}
+    {\blanket@dnf@begin{#1}{#2}{#3}{#4}{#5}\blanket@solfixline\begin{subsolutions}}
+    {\qedhere\end{subsolutions}\end{proof}}
+
+\RenewDocumentEnvironment{solitem}{s t! t* o m}
+    {\blanket@dnf@begin{#1}{#2}{#3}{#4}{#5}\blanket@solfixline\begin{itemize}}
+    {\qedhere\end{itemize}\end{proof}}
+
+% Appendix entry: same as sol, with a green heading that links back.
+% Usage: \begin{altsol}[Contributor]{#.#.#}. Several entries may share an
+% exercise; the dagger links to the first.
+\NewDocumentEnvironment{altsol}{o m}{%
+    \ifcsdef{blanket@apex@used@#2}{}{%
+        \csgdef{blanket@apex@used@#2}{}%
+        \phantomsection\label{apex:#2}%
+    }%
+    \IfValueTF{#1}{\def\blanket@dnf@title{#1}}{\let\blanket@dnf@title\@empty}%
+    \begin{proof}[\blanket@dnf@heading{ForestGreen}%
+        {\hyperref[ex:#2]{\textcolor{ForestGreen}{#2}}}{}{\blanket@dnf@title}]%
+}{\end{proof}}
+
+% Starred solutions with no altsol get a D&F-worded warning.
+\renewcommand{\blanket@checkstarred}[1]{%
+    \ifcsdef{blanket@apex@used@#1}{}{%
+        \PackageWarningNoLine{dummitstyle}{%
+            Starred solution `#1' has no altsol in the appendix}%
+    }%
+}
+
+% References: the key is the book number, so \exref prints it directly.
+\RenewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exerciseref}\hyperref[ex:#1]{Exercise~#1}}}
+\pdfstringdefDisableCommands{\def\exref#1{Exercise #1}}
 
 \endinput
