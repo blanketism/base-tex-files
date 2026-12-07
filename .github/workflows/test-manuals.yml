@@ -1,0 +1,54 @@
+name: Test-compile the manuals
+
+# The manuals always build against the latest base-tex-files, so a change here
+# can break them without anyone noticing until their next push. This compiles
+# each manual against this commit. It deploys nothing.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: Axler-Solutions
+            root: axler-ladr-exercises
+          - repo: Dummit-Foote-Solutions
+            root: dummit-foote-aa-exercises
+    steps:
+      - name: Checkout ${{ matrix.repo }}
+        uses: actions/checkout@v5
+        with:
+          repository: blanketism/${{ matrix.repo }}
+
+      - name: Checkout this commit of base-tex-files
+        uses: actions/checkout@v5
+        with:
+          path: mytexmf
+
+      - name: Compile with latexmk
+        uses: xu-cheng/latex-action@v3
+        env:
+          TEXINPUTS: ".:./mytexmf//:"
+          max_print_line: 10000
+        with:
+          root_file: ${{ matrix.root }}.tex
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Check log for warnings
+        run: |
+          log=${{ matrix.root }}.log
+          problems=$(grep -E "undefined on input line|There were undefined references|multiply defined|multiply-defined labels|Label\(s\) may have changed|Package blanket-[a-z]+ Warning" "$log" | grep -v "exercise .01. has no" || true)
+          if [ -n "$problems" ]; then
+            echo "$problems" | while read -r line; do echo "::error::$line"; done
+            exit 1
+          fi

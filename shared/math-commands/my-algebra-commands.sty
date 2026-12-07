@@ -1,0 +1,41 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{my-algebra-commands}[2026/12/05 v1.0 Algebra macros]
+
+% Linear Algebra Commands
+
+\DeclareMathOperator{\colrank}{column\mkern1mu rank}
+\DeclareMathOperator{\diag}{diag}
+\NewDocumentCommand{\lin}{m}{\LLL(#1)}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rowrank}{row\mkern1mu rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\volume}{volume}
+
+% Abstract Algebra Commands
+
+\DeclareMathOperator{\aut}{Aut}
+\DeclareMathOperator{\cha}{char}
+\NewCommandCopy{\gen}{\ip}
+\DeclareMathOperator{\gl}{GL}
+\DeclareMathOperator{\hol}{Hol}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\inn}{Inn}
+\NewDocumentCommand{\intmod}{O{n}}{\ZZ/{#1}\ZZ}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\nsub}{\trianglelefteq} % alias, so it follows any later redefinition
+\DeclareMathOperator{\orb}{Orb}
+\DeclareMathOperator{\out}{Out}
+\newcommand{\sdp}{\rtimes} % alias, so it follows the fixed \rtimes
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\stab}{Stab}
+\newcommand{\syl}{\smash[b]{\operatorname{Syl}}}
+\DeclareMathOperator{\tor}{Tor}
+\newcommand{\unt}{^\times}
+\NewDocumentCommand{\units}{O{n}}{(\intmod[#1])\unt}
+\DeclareMathOperator{\ut}{UT}
+
+\endinput

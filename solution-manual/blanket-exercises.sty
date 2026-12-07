@@ -1,0 +1,95 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-exercises}[2026/12/05 v1.0 Exercise boxes and references]
+
+\RequirePackage{etoolbox}
+\RequirePackage{enumitem}
+\RequirePackage{tcolorbox}
+\RequirePackage{hyperref}
+\RequirePackage{refcount}
+
+% Starred exercises link to their appendix copy through \blanket@apexicon
+% and \blanket@markstarred, which blanket-appendix defines.
+
+% Counter Settings
+
+\newcounter{exercount}[subsection]
+\newcommand{\exercountautorefname}{Exercise}
+\renewcommand{\subsectionautorefname}{Section}
+
+% Book files may redefine \blanket@exerformat.
+\def\blanket@exerformat{\thesubsection.\arabic{exercount}}
+\renewcommand{\theexercount}{\blanket@exerformat}
+
+% Box Styles
+
+\tcbset{blanket@stripe/.code={\colorlet{blanket@stripe}{#1}}}
+
+\tcbset{blanket@exercise/.style={
+    enhanced,
+    toptitle=2pt,
+    bottomtitle=2pt,
+    arc=0pt,
+    drop fuzzy shadow southeast,
+    boxrule=0pt,
+    blanket@stripe=basecolor,
+    borderline west={2.5pt}{0pt}{blanket@stripe},
+    colframe = gray!16,
+    colback = White,
+    coltitle=black,
+    fonttitle=\bfseries
+}}
+
+\tcbset{blanket@specialexercise/.style={
+    blanket@stripe=specialexstripe,
+    colframe=specialexheader,
+    colback=gray!3,
+}}
+
+\tcbset{blanket@thisexercise/.style={}}
+
+% Exercise Environment
+
+\newtcbtheorem[use counter*=exercount]{exer}{Exercise}{blanket@exercise, blanket label fix}{ex}
+
+% Usage: \begin{exercise}[*][!][Title]{key}. The * and ! flags may be given
+% in either order. The body and the counters are stored so blanket-appendix
+% can re-typeset the exercise later.
+\NewDocumentEnvironment{exercise}{s t! t* O{} m +b}{%
+    \csgdef{blanket@apex@#5}{#6}%
+    \csxdef{blanket@apex@eq@#5}{\the\value{equation}}%
+    \csxdef{blanket@apex@sec@#5}{\the\value{section}}%
+    \csxdef{blanket@apex@subsec@#5}{\the\value{subsection}}%
+    \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={blanket@specialexercise}}}%
+    \IfBooleanTF{#1}{\@tempswatrue}{\IfBooleanTF{#3}{\@tempswatrue}{\@tempswafalse}}%
+    \if@tempswa\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+    {% starred: the icon goes after the title, so \nameref gets the bare title
+        \blanket@markstarred{#5}%
+        \begin{exer}[blanket@thisexercise, after title={~\blanket@apexicon{#5}}]{#4}{#5}%
+    }{%
+        \begin{exer}[blanket@thisexercise]{#4}{#5}%
+    }%
+    #6%
+    \end{exer}%
+}{}
+
+% Statement Elements
+
+\newlist{subexercises}{enumerate}{2}
+\setlist[subexercises, 1]{label=(\alph*)}
+\setlist[subexercises, 2]{label=(\roman*)}
+
+% \bookauthor comes from the book file.
+\newcommand{\hint}[1]{{\color{hintcolor}\textbf{\bookauthor~Hint.}}~{\em #1}}
+\newcommand{\note}[1]{{\color{notecolor}\textbf{\bookauthor~Note.}}~{\em #1}}
+
+% References
+
+% Robust so it can be used in headings; in PDF bookmarks it becomes plain text.
+\NewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exerciseref}\textup{\autoref{ex:#1}}}}
+\pdfstringdefDisableCommands{\def\exref#1{Exercise \getrefnumber{ex:#1}}}
+\ExplSyntaxOn
+% Keep running heads from upper-casing the label key.
+\tl_put_right:Nn \l_text_case_exclude_arg_tl { \exref }
+\ExplSyntaxOff
+
+\endinput

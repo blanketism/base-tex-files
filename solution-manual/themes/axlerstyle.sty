@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{axlerstyle}[2026/12/05 v1.0 Settings for the Axler manual]
+
+% Manual Settings
+
+\newcommand{\bookauthor}{Axler}
+
+% Command Changes
+
+\def\CC{\mathbf C}
+\def\FF{\mathbf F}
+\def\QQ{\mathbf Q}
+\def\RR{\mathbf R}
+\def\ZZ{\mathbf Z}
+
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+% Counter Settings
+
+\renewcommand\thesubsection{\thesection\Alph{subsection}}
+\def\blanket@exerformat{\thesubsection\arabic{exercount}}
+
+% Custom Commands
+
+\newcommand{\property}[1]{{\noindent\textbf{#1.}}}
+\newcommand{\mlnset}[1]{^{(#1)}}
+\newcommand{\mlnsym}[1]{_{\text{sym}}^{(#1)}}
+\newcommand{\mlnalt}[1]{_{\text{alt}}^{(#1)}}
+\DeclareMathOperator{\perm}{perm}
+\DeclareMathOperator{\sign}{sign}
+\def\trans{^{\mathrm t}}
+
+% Appendix Commands
+
+\newenvironment{csp}{\begin{proof}[Civil Service Pigeon]\leavevmode}{\end{proof}}
+\newenvironment{coole}{\begin{proof}[Coolempire93]\leavevmode}{\end{proof}}
+\newenvironment{me}{\begin{proof}[blanketism]\leavevmode}{\end{proof}}
+
+\endinput

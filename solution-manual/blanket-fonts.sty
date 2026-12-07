@@ -1,0 +1,32 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-fonts}[2026/12/05 v1.0 Fonts for the solutions manuals]
+
+% Load before blanket-math, so the macros see these font commands.
+
+\RequirePackage{newpxtext}
+\RequirePackage{newpxmath}
+\RequirePackage{widebar-notmine}
+\RequirePackage{mynewpxfix}
+\RequirePackage{freemath}
+
+% freemath turns any run of 2+ letters in math into the command of that name,
+% if one exists. Letter-font shortcuts and short operator names collide with
+% products of variables (TT\inv, QQ^\ast, c + id, w + xi, gg\inv, ...), so keep
+% those runs as letters. The commands still work when written with a backslash.
+\@tfor\blanket@fm@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+    \expandafter\freemathblacklist\csname\blanket@fm@L\blanket@fm@L\endcsname
+    \expandafter\freemathblacklist\csname\blanket@fm@L\blanket@fm@L\blanket@fm@L\endcsname
+    \expandafter\freemathblacklist\csname\blanket@fm@L F\endcsname
+}
+\@tfor\blanket@fm@L:=abcdefghijklmnopqrstuvwxyz\do{%
+    \expandafter\freemathblacklist\csname\blanket@fm@L F\endcsname
+}
+\freemathblacklist\FFr
+\freemathblacklist\xi \freemathblacklist\Xi
+\freemathblacklist\ip \freemathblacklist\id
+\freemathblacklist\gg \freemathblacklist\ll
+
+\newcommand{\blanket@bar@plain}[1]{{\freemathoff\widebar{\freemathon#1}}\hspace{0.3pt}{}}
+\AtBeginDocument{\RenewDocumentCommand{\bar}{m}{\blanket@bar@plain{#1}}}
+
+\endinput

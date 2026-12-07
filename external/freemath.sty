@@ -1,0 +1,270 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{freemath}
+
+
+
+\protected\def\freemathon{%
+	\AtBeginDocument{\@freemathon}%
+}
+\AtBeginDocument{\let\freemathon=\@freemathon}
+
+\protected\def\@freemathon{%
+	\catcode`\^=\active \catcode`\_=\active
+	\lccode`~=`\^\lowercase{\let~\freemath@sp}%
+	\lccode`~=`\_\lowercase{\let~\freemath@sb}%
+	\freemath@activate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
+}
+\ifdefined\directlua
+\def\freemath@activate#1{%
+	\ifx\@nnil#1\else
+		\ifnum\mathcode`#1="1000000 \else
+			\expandafter\Umathcharnumdef\csname freemath@char@#1\endcsname \mathcode`#1
+			\mathcode`#1="8000
+			\begingroup \lccode`~=`#1\lowercase{\endgroup \def~}%
+				{\freemath@collect\relax\freemath@literal\@iden#1}%
+		\fi
+		\expandafter\freemath@activate
+	\fi
+}
+\else
+\def\freemath@activate#1{%
+	\ifx\@nnil#1\else
+		\ifnum\mathcode`#1="8000 \else
+			\expandafter\mathchardef\csname freemath@char@#1\endcsname \mathcode`#1
+			\mathcode`#1="8000
+			\begingroup \lccode`~=`#1\lowercase{\endgroup \def~}%
+				{\freemath@collect\relax\freemath@literal\@iden#1}%
+		\fi
+		\expandafter\freemath@activate
+	\fi
+}
+\fi
+
+\protected\def\freemathoff{%
+	\AtBeginDocument{\@freemathoff}%
+}
+\AtBeginDocument{\let\freemathoff=\@freemathoff}
+
+\protected\def\@freemathoff{
+	\catcode`\^=7 \catcode`\_=8
+	\freemath@deactivate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
+}
+\ifdefined\directlua
+\def\freemath@deactivate#1{%
+	\ifx\@nnil#1\else
+		\ifcsname freemath@char@#1\endcsname
+			\Umathcodenum`#1=\csname freemath@char@#1\endcsname
+		\fi
+		\expandafter\freemath@deactivate
+	\fi
+}
+\else
+\def\freemath@deactivate#1{%
+	\ifx\@nnil#1\else
+		\ifcsname freemath@char@#1\endcsname
+			\mathcode`#1=\csname freemath@char@#1\endcsname
+		\fi
+		\expandafter\freemath@deactivate
+	\fi
+}
+\fi
+
+
+
+\protected\def\freemathblacklist#1{%
+	\begingroup
+		\escapechar=\m@ne
+	\edef\next{\endgroup
+		\let\csname freemath@blacklist@\string#1\endcsname \relax
+	}\next
+}
+
+\protected\def\freemathwhitelist#1{%
+	\begingroup
+		\escapechar=\m@ne
+	\edef\next{\endgroup
+		\let\csname freemath@blacklist@\string#1\endcsname \noexpand\@undefined
+	}\next
+}
+
+\freemathblacklist\aa
+\freemathblacklist\AA
+\freemathblacklist\ae
+\freemathblacklist\AE
+\freemathblacklist\dh
+\freemathblacklist\DH
+\freemathblacklist\dj
+\freemathblacklist\DJ
+\freemathblacklist\ij
+\freemathblacklist\IJ
+\freemathblacklist\ng
+\freemathblacklist\NG
+\freemathblacklist\oe
+\freemathblacklist\OE
+\freemathblacklist\ss
+\freemathblacklist\SS
+\freemathblacklist\th
+\freemathblacklist\TH
+
+\freemathblacklist\rm
+\freemathblacklist\it
+\freemathblacklist\em
+\freemathblacklist\sl
+\freemathblacklist\bf
+\freemathblacklist\sc
+\freemathblacklist\sf
+\freemathblacklist\tt
+
+\freemathblacklist\ht
+\freemathblacklist\dp
+\freemathblacklist\wd
+\freemathblacklist\cr
+
+\freemathblacklist\if
+\freemathblacklist\fi
+\freemathblacklist\or
+\freemathblacklist\do
+
+
+
+\newtoks\freemath@doempty
+\newtoks\freemath@doletters
+\newtoks\freemath@docs
+\newtoks\freemath@word
+\protected\def\freemath@collect#1#2#3#4{%
+	\begingroup \ifnum\iffalse{\fi`}=\z@\fi
+	\freemath@doempty={#1}%
+	\freemath@doletters={#2}%
+	\freemath@docs={#3}%
+	\freemath@word={#4}%
+	\futurelet\next\freemath@collectA
+}
+\def\freemath@collectA{%
+	\ifcat A\noexpand\next
+		\expandafter\freemath@collectB
+	\else
+		\expandafter\freemath@collectC
+	\fi
+}
+\def\freemath@collectB#1{%
+	\freemath@word=\expandafter{\the\freemath@word #1}%
+	\futurelet\next\freemath@collectA
+}
+\def\freemath@collectC{%
+	\edef\next{%
+		\endgroup
+		\if\relax\detokenize\expandafter{\the\freemath@word}\relax
+			\the\freemath@doempty
+		\else
+			\ifcsname \the\freemath@word \endcsname
+				% Do not form control sequence for single letters
+				\if\relax\detokenize\expanded{{\expandafter\@gobble \the\freemath@word}}\relax
+					\the\freemath@doletters
+						{\the\freemath@word}%
+				\else
+					\ifcsname freemath@blacklist@\the\freemath@word \endcsname
+						\the\freemath@doletters
+							{\the\freemath@word}%
+					\else
+						\the\freemath@docs
+							\expandafter\noexpand \csname \the\freemath@word \endcsname
+					\fi
+				\fi
+			\else
+				\the\freemath@doletters
+					{\the\freemath@word}%
+			\fi
+		\fi
+	}\ifnum`{=\z@}\fi \next
+}
+
+\protected\def\freemath@literal#1{\freemath@literalA#1\@nnil}
+\def\freemath@literalA#1{%
+	\ifx\@nnil#1\else
+		\csname freemath@char@#1\endcsname
+		\expandafter\freemath@literalA
+	\fi
+}
+
+
+
+\protected\def\freemath@sp{%
+	\ifincsname \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+		^%
+		{\relax\ifmmode \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+			{\freemath@collect^\freemath@spletters\freemath@spcs{}}^}%
+}
+\long\def\freemath@spletters#1{%
+	^{\expandafter\freemath@literal\expandafter{\@car#1\@nil}}%
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
+}
+\long\def\freemath@spcs#1{^{#1}}
+
+\protected\def\freemath@sb{%
+	\ifincsname \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+		_%
+		{\relax\ifmmode \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+			{\freemath@collect_\freemath@sbletters\freemath@sbcs{}}_}%
+}
+\long\def\freemath@sbletters#1{%
+	_{\expandafter\freemath@literal\expandafter{\@car#1\@nil}}%
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
+}
+\long\def\freemath@sbcs#1{_{#1}}
+
+\ifdefined\freemath@savedleft \else \let\freemath@savedleft=\left \fi
+\protected\def\left{\expandafter\freemath@left \romannumeral-`\^^@}
+\def\freemath@left{\freemath@collect\freemath@savedleft\freemath@leftA\freemath@savedleft{}}
+\long\def\freemath@leftA#1{%
+	\expandafter\freemath@savedleft \@car#1\@nil
+	\expandafter\freemath@litearl\expandafter{\@cdr#1\@nil}%
+}
+
+\ifdefined\freemath@savedright \else \let\freemath@savedright=\right \fi
+\protected\def\right{\expandafter\freemath@right \romannumeral-`\^^@}
+\def\freemath@right{\freemath@collect\freemath@savedright\freemath@rightA\freemath@savedright{}}
+\long\def\freemath@rightA#1{%
+	\expandafter\freemath@savedright \@car#1\@nil
+	\expandafter\freemath@litearl\expandafter{\@cdr#1\@nil}%
+}
+
+\ifdefined\freemath@savedradical \else \let\freemath@savedradical=\radical \fi
+\newcount\freemath@radical@c
+\protected\def\radical{\afterassignment\freemath@radicalA \freemath@radical@c=}
+\def\freemath@radicalA{\futurelet\next\freemath@radicalB}
+\def\freemath@radicalB{%
+	\ifx\relax\next
+		\expandafter\expandafter\expandafter\freemath@radicalC\expandafter\@gobble
+	\else
+		\expandafter\freemath@radicalC
+	\fi
+}
+\long\def\freemath@radicalC#1{\freemath@savedradical\freemath@radical@c{#1}}
+
+\AtBeginDocument{%
+	\@ifpackageloaded{unicode-math}%
+		{}{\g@addto@macro\operator@font\freemathoff}%
+}
+
+\endinput
+
+04-12-2026: I do not own the rights to the original freemath.sty package.
+
+This is an unmodified copy of the original freemath.sty package for use in Github Actions and Pages deployments.
+
+freemath.sty, version 1.2
+
+Copyright (C) 2025–26 plante
+This package is released under the LaTeX Project Public License (LPPL) 1.3c.
+
+freemath: LaTeX math without backslashes.
+
+Any string of at least two consecutive letters appearing in math mode will automatically be replaced with the control sequence having the same name, if it is defined.
+
+This package provides the `\freemathon` and `\freemathoff` commands which respectively activate and deactivate this behaviour. It is disabled by default upon loading.
+
+Example:
+With freemath: `lim_{n to infty} int_Omega n log left( 1 + frac{f}{n} right) d mu`.
+Without freemath: `\lim_{n \to \infty} \int_\Omega n \log\left( 1 + \frac{f}{n} ) d\mu`.
+
+See the documentation for known limitations.

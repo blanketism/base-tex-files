@@ -1,0 +1,41 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-layout}[2026/12/05 v1.0 Page layout for the solutions manuals]
+
+% Page layout for blanketmanual.cls.
+% Load right after \LoadClass.
+
+\RequirePackage[margin = 1in, headheight = 15pt]{geometry}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+
+% Page Settings
+
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RE]{\rightmark}
+\fancyhead[RO]{\leftmark}
+\fancyfoot[C]{\thepage}
+
+% Table of Contents Settings
+
+\renewcommand{\@pnumwidth}{2.7em}
+\renewcommand{\@tocrmarg}{3.7em}
+
+% The ToC marks itself; the footer link only appears once that mark exists
+% (from the previous run), so there is never a dead link. Needs hyperref,
+% which blanket-base loads.
+\AddToHook{cmd/tableofcontents/before}{\phantomsection\label{blanket@toc}}
+\fancyfoot[R]{%
+    \@ifundefined{r@blanket@toc}{}{\hyperref[blanket@toc]{Table of Contents}}%
+}
+
+% General Spacing Settings
+
+\setlength{\parindent}{1.5em}
+\setlength{\jot}{0.25ex}
+
+\setlist{listparindent=\parindent, parsep = 0pt, itemsep = 0pt, topsep = 0pt, labelindent = 2em, labelsep = 0.5em}
+
+\endinput

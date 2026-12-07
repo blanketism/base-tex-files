@@ -1,0 +1,29 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{my-font-commands}[2026/12/05 v1.0 Letter-font shortcuts]
+
+\let\blanket@textAA\AA \let\AA\relax
+\let\blanket@textSS\SS \let\SS\relax
+
+\@tfor\blanket@bb@cal:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+    \begingroup\edef\x{
+        \endgroup
+        \noexpand\newcommand\expandafter\noexpand\csname\blanket@bb@cal\blanket@bb@cal\endcsname
+            {{\noexpand\mathbb{\blanket@bb@cal}}}%
+        \noexpand\newcommand\expandafter\noexpand\csname\blanket@bb@cal\blanket@bb@cal\blanket@bb@cal\endcsname
+            {{\noexpand\mathcal{\blanket@bb@cal}}}%
+    }
+\x}
+
+\let\blanket@mathAA\AA \let\blanket@mathSS\SS
+\DeclareRobustCommand\AA{\ifmmode\blanket@mathAA\else\blanket@textAA\fi}
+\DeclareRobustCommand\SS{\ifmmode\blanket@mathSS\else\blanket@textSS\fi}
+
+\@tfor\blanket@frak:=ABCDEGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{%
+    \begingroup\edef\x{
+        \endgroup
+        \noexpand\newcommand\expandafter\noexpand\csname\blanket@frak F\endcsname{\noexpand\mathfrak{\blanket@frak}}%
+    }
+\x}
+\newcommand{\FFr}{\mathfrak{F}} % Special case for F in fraktur due to \FF with above loop
+
+\endinput

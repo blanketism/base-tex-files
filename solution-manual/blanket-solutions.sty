@@ -1,0 +1,51 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-solutions}[2026/12/05 v1.0 Solution environments]
+
+\RequirePackage{amsthm}
+\RequirePackage{enumitem}
+\RequirePackage{pifont}
+
+% General Settings
+
+\renewcommand{\qedsymbol}{\ding{171}}
+
+% For any \fbox or \boxed in the manuals. The proof-element boxes
+% (\leftimp etc.) set their own padding and don't depend on this.
+\setlength{\fboxsep}{0.5ex}
+
+% Lists
+
+\setlist[enumerate, 1]{label=(\arabic*)}
+
+\newlist{subsolutions}{enumerate}{2}
+\setlist[subsolutions, 1]{label=(\alph*)}
+\setlist[subsolutions, 2]{label=(\roman*)}
+
+% Solution Environments
+
+\newcommand\blanket@solfixline{\leavevmode\par\vspace{-\parskip}}
+
+\NewDocumentEnvironment{sol}{}{%
+    \begin{proof}[Solution]%
+}{\end{proof}}
+
+\NewDocumentEnvironment{soliff}{}{%
+    \begin{sol}\blanket@solfixline%
+}{\end{sol}}
+
+\NewDocumentEnvironment{solenum}{}{%
+    \begin{sol}\blanket@solfixline%
+        \begin{subsolutions}%
+}{\qedhere\end{subsolutions}\end{sol}}
+
+\NewDocumentEnvironment{solitem}{}{%
+    \begin{sol}\blanket@solfixline%
+        \begin{itemize}%
+}{\qedhere\end{itemize}\end{sol}}
+
+% Solution Elements
+
+\newcommand{\remark}[1]{{\color{remarkcolor}\textbf{Manual~Remark.}}~{\em #1}}
+\newcommand{\term}[1]{\textcolor{termcolor}{\textbf{\textup{#1}}}}
+
+\endinput
