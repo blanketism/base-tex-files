@@ -63,6 +63,18 @@
     {\blanket@dnf@begin{#1}{#2}{#3}{#4}{#5}\blanket@dnf@newline}
     {\end{proof}}
 
+% soliff, solenum and solitem open sol without a number, so they would fail
+% with an obscure error. Here sol already starts its body on a new line, and
+% sub-parts use subsolutions inside sol.
+\newcommand{\blanket@dnf@defunct}[1]{%
+    \PackageError{dummitstyle}{%
+        Environment `#1' is not used in this manual}%
+        {Use \string\begin{sol}{N.M.K}, with subsolutions for sub-parts.}%
+}
+\RenewDocumentEnvironment{soliff}{}{\blanket@dnf@defunct{soliff}}{}
+\RenewDocumentEnvironment{solenum}{}{\blanket@dnf@defunct{solenum}}{}
+\RenewDocumentEnvironment{solitem}{}{\blanket@dnf@defunct{solitem}}{}
+
 % Appendix entry: same as sol, with a green heading that links back.
 % Usage: \begin{altsol}[Contributor]{#.#.#}. Several entries may share an
 % exercise; the dagger links to the first.
