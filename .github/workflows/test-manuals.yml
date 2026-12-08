@@ -47,7 +47,8 @@ jobs:
       - name: Check log for warnings
         run: |
           log=${{ matrix.root }}.log
-          problems=$(grep -E "undefined on input line|There were undefined references|multiply defined|multiply-defined labels|Label\(s\) may have changed|Package blanket-[a-z]+ Warning" "$log" | grep -v "exercise .01. has no" || true)
+          # Exercise 01 is the Axler preface's example box, which has no appendix copy on purpose.
+          problems=$(grep -E "undefined on input line|There were undefined references|multiply defined|multiply-defined labels|Label\(s\) may have changed|destination with the same identifier|Package (blanket-[a-z]+|[a-z]+style) Warning" "$log" | grep -v "exercise .01. has no" || true)
           if [ -n "$problems" ]; then
             echo "$problems" | while read -r line; do echo "::error::$line"; done
             exit 1
