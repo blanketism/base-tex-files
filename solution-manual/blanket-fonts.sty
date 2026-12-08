@@ -26,7 +26,20 @@
 \freemathblacklist\ip \freemathblacklist\id
 \freemathblacklist\gg \freemathblacklist\ll
 
-\newcommand{\blanket@bar@plain}[1]{{\freemathoff\widebar{\freemathon#1}}\hspace{0.3pt}{}}
-\AtBeginDocument{\RenewDocumentCommand{\bar}{m}{\blanket@bar@plain{#1}}}
+% \widebar breaks while freemath is on (letters then have math code "8000),
+% so \bar and \widebar run it with freemath off, then turn it back on for
+% the argument.
+\NewCommandCopy{\blanket@widebar}{\widebar}
+\newcommand{\blanket@bar@plain}[1]{%
+    \ifnum\mathcode`a="8000 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+        {{\freemathoff\blanket@widebar{\freemathon#1}}}%
+        {{\blanket@widebar{#1}}}%
+    \hspace{0.3pt}{}%
+}
+\AtBeginDocument{%
+    \RenewDocumentCommand{\bar}{m}{\blanket@bar@plain{#1}}%
+    \RenewDocumentCommand{\widebar}{m}{\blanket@bar@plain{#1}}%
+}
+
 
 \endinput
