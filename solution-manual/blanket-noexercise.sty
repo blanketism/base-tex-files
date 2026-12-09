@@ -52,7 +52,8 @@
 
 % Unavailable Environments
 %
-% exercise and \appendixex print statements. soliff, solenum and solitem open
+% exercise and \appendixex print statements, and altproof follows an
+% \appendixex copy; altsol does its job here. soliff, solenum and solitem open
 % sol without a number, so they would fail with an obscure error; here sol
 % already starts its body on a new line, and sub-parts use subsolutions.
 \newcommand{\blanket@nx@unavailable}[2]{%
@@ -73,6 +74,10 @@
 \RenewDocumentEnvironment{solitem}{}{\blanket@nx@usesol{solitem}}{}
 \RenewDocumentEnvironment{exercise}{+b}{\blanket@nx@nostatement{exercise}}{} % drop the statement
 \RenewDocumentCommand{\appendixex}{m}{\blanket@nx@nostatement{\string\appendixex}}
+\RenewDocumentEnvironment{altproof}{m +b}{% drop the proof
+  \blanket@nx@unavailable{altproof}%
+    {Use \string\begin{altsol}[Contributor]{N.M.K} instead.}%
+}{}
 
 % References: the key is the book number, so \exref prints it directly.
 \RenewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exerciseref}\hyperref[ex:#1]{Exercise~#1}}}
