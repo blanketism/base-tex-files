@@ -15,13 +15,15 @@
 %   \begin{sol}[*][!][Title]{N.M.K}, flags in either order
 %     !  special exercise: heading in the special color
 %     *  has an alternate solution in the appendix: a dagger links to it
-%   \begin{altsol}[Contributor]{N.M.K}: appendix entry, green heading linking back
+%   \begin{altsol}[Contributor]{N.M.K}: appendix entry, green heading
+%     "Alternate to Exercise N.M.K" linking back
 
-% Open the proof with the heading: #1 color, #2 number, #3 marks after the
-% number, #4 optional title.
-\newcommand{\blanket@nx@begin}[4]{%
-  \IfValueTF{#4}{\def\blanket@nx@title{\ (#4)}}{\let\blanket@nx@title\@empty}%
-  \begin{proof}[\textcolor{#1}{\upshape\bfseries Exercise #2#3\blanket@nx@title.}]%
+% Open the proof with the heading: #1 color, #2 heading text, #3 optional
+% title. The body starts unindented on the next line.
+\newcommand{\blanket@nx@begin}[3]{%
+  \IfValueTF{#3}{\def\blanket@nx@title{\ (#3)}}{\let\blanket@nx@title\@empty}%
+  \begin{proof}[\textcolor{#1}{\upshape\bfseries #2\blanket@nx@title.}]%
+  \blanket@solfixline\@afterindentfalse\@afterheading
 }
 
 \RenewDocumentEnvironment{sol}{s t! t* o m}{%
@@ -30,8 +32,7 @@
   \blanket@ifstarred{#1}{#3}{#5}{%
     \def\blanket@nx@marks{\textsuperscript{\blanket@apexlink{#5}{$\dagger$}}}%
   }%
-  \blanket@nx@begin{\IfBooleanTF{#2}{basecolor}{black}}{#5}{\blanket@nx@marks}{#4}%
-  \blanket@solfixline\@afterindentfalse\@afterheading % body unindented
+  \blanket@nx@begin{\IfBooleanTF{#2}{basecolor}{black}}{Exercise #5\blanket@nx@marks}{#4}%
 }{\end{proof}}
 
 % Several altsol entries may share an exercise; the dagger links to the first.
@@ -40,7 +41,8 @@
     \csgdef{blanket@apex@used@#2}{}%
     \phantomsection\label{apex:#2}%
   }%
-  \blanket@nx@begin{ForestGreen}{\hyperref[ex:#2]{\textcolor{ForestGreen}{#2}}}{}{#1}%
+  \blanket@nx@begin{ForestGreen}%
+    {Alternate to \hyperref[ex:#2]{\textcolor{ForestGreen}{Exercise~#2}}}{#1}%
 }{\end{proof}}
 
 \renewcommand{\blanket@checkstarred}[1]{%
