@@ -7,8 +7,8 @@
 
 % \AA is \mathbb{A}, \AAA is \mathcal{A}, \aF is \mathfrak{a}.
 \def\blanket@newletter#1{%
-    \expandafter\newcommand\csname#1#1\endcsname{{\mathbb{#1}}}%
-    \expandafter\newcommand\csname#1#1#1\endcsname{{\mathcal{#1}}}}
+  \expandafter\newcommand\csname#1#1\endcsname{{\mathbb{#1}}}%
+  \expandafter\newcommand\csname#1#1#1\endcsname{{\mathcal{#1}}}}
 \def\blanket@newfrak#1{\expandafter\newcommand\csname#1F\endcsname{\mathfrak{#1}}}
 \@tfor\blanket@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{\expandafter\blanket@newletter\blanket@L}
 \@tfor\blanket@L:=ABCDEGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{\expandafter\blanket@newfrak\blanket@L}

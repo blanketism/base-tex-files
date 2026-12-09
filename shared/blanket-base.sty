@@ -21,8 +21,8 @@
 % Draft Mode
 
 \if@blanket@draft
-    \nofiles
-    \tcbstartdraftmode
+  \nofiles
+  \tcbstartdraftmode
 \fi
 
 % Labels Inside Numbered Boxes
@@ -32,16 +32,16 @@
 % box's label over into the body.
 
 \tcbset{blanket label fix/.style={
-    phantom={\global\let\blanket@savedlabel\@currentlabel},
-    before upper={\let\@currentlabel\blanket@savedlabel},
+  phantom={\global\let\blanket@savedlabel\@currentlabel},
+  before upper={\let\@currentlabel\blanket@savedlabel},
 }}
 
 % Accents in PDF bookmarks, which can't show them
 
 \pdfstringdefDisableCommands{%
-    \def\bar#1{#1}%
-    \def\widehat#1{#1}%
-    \def\widetilde#1{#1}%
+  \def\bar#1{#1}%
+  \def\widehat#1{#1}%
+  \def\widetilde#1{#1}%
 }
 
 \endinput

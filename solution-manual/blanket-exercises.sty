@@ -19,24 +19,24 @@
 \tcbset{blanket@stripe/.code={\colorlet{blanket@stripe}{#1}}}
 
 \tcbset{blanket@exercise/.style={
-    enhanced,
-    toptitle=2pt,
-    bottomtitle=2pt,
-    arc=0pt,
-    drop fuzzy shadow southeast,
-    boxrule=0pt,
-    blanket@stripe=basecolor,
-    borderline west={2.5pt}{0pt}{blanket@stripe},
-    colframe=gray!16,
-    colback=White,
-    coltitle=black,
-    fonttitle=\bfseries
+  enhanced,
+  toptitle=2pt,
+  bottomtitle=2pt,
+  arc=0pt,
+  drop fuzzy shadow southeast,
+  boxrule=0pt,
+  blanket@stripe=basecolor,
+  borderline west={2.5pt}{0pt}{blanket@stripe},
+  colframe=gray!16,
+  colback=White,
+  coltitle=black,
+  fonttitle=\bfseries
 }}
 
 \tcbset{blanket@specialexercise/.style={
-    blanket@stripe=specialexstripe,
-    colframe=specialexheader,
-    colback=gray!3,
+  blanket@stripe=specialexstripe,
+  colframe=specialexheader,
+  colback=gray!3,
 }}
 
 \tcbset{blanket@thisexercise/.style={}}
@@ -48,21 +48,21 @@
 % Code that sets the counters an exercise's equation numbers can use back to
 % their current values. Stored with each exercise for blanket-appendix.
 \def\blanket@counters{%
-    \noexpand\setcounter{equation}{\the\value{equation}}%
-    \noexpand\setcounter{section}{\the\value{section}}%
-    \noexpand\setcounter{subsection}{\the\value{subsection}}%
+  \noexpand\setcounter{equation}{\the\value{equation}}%
+  \noexpand\setcounter{section}{\the\value{section}}%
+  \noexpand\setcounter{subsection}{\the\value{subsection}}%
 }
 
 % Usage: \begin{exercise}[*][!][Title]{key}, flags in either order.
 % A starred exercise gets a "+" linking to its appendix copy (blanket-appendix).
 \NewDocumentEnvironment{exercise}{s t! t* O{} m +b}{%
-    \csgdef{blanket@apex@#5}{#6}%
-    \csxdef{blanket@apex@ctr@#5}{\blanket@counters}%
-    \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={blanket@specialexercise}}}%
-    \blanket@ifstarred{#1}{#3}{#5}{% the "+" goes after the title, so \nameref gets the bare title
-        \tcbset{blanket@thisexercise/.append style={after title={~\blanket@apexlink{#5}{$+$}}}}%
-    }%
-    \begin{exer}[blanket@thisexercise]{#4}{#5}#6\end{exer}%
+  \csgdef{blanket@apex@#5}{#6}%
+  \csxdef{blanket@apex@ctr@#5}{\blanket@counters}%
+  \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={blanket@specialexercise}}}%
+  \blanket@ifstarred{#1}{#3}{#5}{% the "+" goes after the title, so \nameref gets the bare title
+    \tcbset{blanket@thisexercise/.append style={after title={~\blanket@apexlink{#5}{$+$}}}}%
+  }%
+  \begin{exer}[blanket@thisexercise]{#4}{#5}#6\end{exer}%
 }{}
 
 % Statement Elements
