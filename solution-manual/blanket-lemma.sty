@@ -13,7 +13,6 @@
 \newtcbtheorem[use counter=lemmacount]{lem}{Lemma}{
     enhanced, frame hidden,
     arc=3mm,
-    colframe=gray,
     colback=white,
     colbacktitle=basecolor!15!white,
     fonttitle=\bfseries,
@@ -22,8 +21,6 @@
     blanket label fix,
 }{lem}
 
-\NewDocumentEnvironment{lemma}{m}{
-    \begin{lem}{}{#1}
-}{\end{lem}}
+\NewDocumentEnvironment{lemma}{m}{\begin{lem}{}{#1}}{\end{lem}}
 
 \endinput

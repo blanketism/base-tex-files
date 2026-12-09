@@ -18,15 +18,12 @@
     \def\blanket@theme{axlerstyle}%
 \fi
 
-% Page Settings
+% Packages
 
 \LoadClass[9pt, twoside]{extarticle}
 \RequirePackage{blanket-layout}
-
-% Loadings
-
 \RequirePackage{blanket-base}
-\RequirePackage{blanket-fonts} % Must be loaded before blanket-math because it provides newpxfont fixes
+\RequirePackage{blanket-fonts} % before blanket-math, whose macros use its font commands
 \RequirePackage{blanket-palette}
 \ifblanket@nomacros\else
     \RequirePackage{blanket-math}

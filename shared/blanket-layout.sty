@@ -1,9 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{blanket-layout}[2026/12/05 v1.0 Page layout for the solutions manuals]
 
-% Page layout for blanketmanual.cls.
-% Load right after \LoadClass.
-
 \RequirePackage[margin = 1in, headheight = 15pt]{geometry}
 \RequirePackage{fancyhdr}
 \RequirePackage{enumitem}
@@ -23,9 +20,8 @@
 \renewcommand{\@pnumwidth}{2.7em}
 \renewcommand{\@tocrmarg}{3.7em}
 
-% The ToC marks itself; the footer link only appears once that mark exists
-% (from the previous run), so there is never a dead link. Needs hyperref,
-% which blanket-base loads.
+% The footer links to the ToC once its label exists (from the previous run),
+% so the link is never dead.
 \AddToHook{cmd/tableofcontents/before}{\phantomsection\label{blanket@toc}}
 \fancyfoot[R]{%
     \@ifundefined{r@blanket@toc}{}{\hyperref[blanket@toc]{Table of Contents}}%

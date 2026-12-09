@@ -8,10 +8,7 @@
 % General Settings
 
 \renewcommand{\qedsymbol}{\ding{171}}
-
-% For any \fbox or \boxed in the manuals. The proof-element boxes
-% (\leftimp etc.) set their own padding and don't depend on this.
-\setlength{\fboxsep}{0.5ex}
+\setlength{\fboxsep}{0.5ex} % for \fbox and \boxed in the manuals
 
 % Lists
 
@@ -23,23 +20,19 @@
 
 % Solution Environments
 
-\newcommand\blanket@solfixline{\leavevmode\par\vspace{-\parskip}}
+\newcommand\blanket@solfixline{\leavevmode\par\vspace{-\parskip}} % body starts on the next line
 
-\NewDocumentEnvironment{sol}{}{%
-    \begin{proof}[Solution]%
-}{\end{proof}}
+\NewDocumentEnvironment{sol}{}{\begin{proof}[Solution]}{\end{proof}}
 
-\NewDocumentEnvironment{soliff}{}{%
-    \begin{sol}\blanket@solfixline%
-}{\end{sol}}
+\NewDocumentEnvironment{soliff}{}{\begin{sol}\blanket@solfixline}{\end{sol}}
 
 \NewDocumentEnvironment{solenum}{}{%
-    \begin{sol}\blanket@solfixline%
+    \begin{sol}\blanket@solfixline
         \begin{subsolutions}%
 }{\qedhere\end{subsolutions}\end{sol}}
 
 \NewDocumentEnvironment{solitem}{}{%
-    \begin{sol}\blanket@solfixline%
+    \begin{sol}\blanket@solfixline
         \begin{itemize}%
 }{\qedhere\end{itemize}\end{sol}}
 
