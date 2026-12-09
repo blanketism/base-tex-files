@@ -3,14 +3,13 @@
 
 \RequirePackage{blanket-exercises}
 \RequirePackage{etoolbox}
-\RequirePackage{pifont}
 \RequirePackage{hyperref}
 
 % Appendix Box
 
 \newtcolorbox{apex}[1]{%
   blanket@exercise, blanket@stripe=appendixstripe, colframe=appendixframe,
-  title={Alternate \MakeUppercase{#1} \hyperref[ex:#1]{\ding{52}}},
+  title={Alternate \MakeUppercase{#1}\blanket@dagger{\hyperref[ex:#1]}},
   phantomlabel=apex:#1,
   before upper={\ifcsdef{blanket@apex@#1}{\blanket@replayexercise{#1}\par}{}},
 }

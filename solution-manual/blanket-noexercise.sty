@@ -16,7 +16,7 @@
 %     !  special exercise: heading in the special color
 %     *  has an alternate solution in the appendix: a dagger links to it
 %   \begin{altsol}[Contributor]{N.M.K}: appendix entry, green heading
-%     "Alternate N.M.K" linking back
+%     "Alternate N.M.K", a dagger linking back
 
 % Open the proof with the heading: #1 color, #2 heading text, #3 optional
 % title. The body starts unindented on the next line.
@@ -30,7 +30,7 @@
   \phantomsection\def\@currentlabel{#5}\label{ex:#5}%
   \let\blanket@nx@marks\@empty
   \blanket@ifstarred{#1}{#3}{#5}{%
-    \def\blanket@nx@marks{\textsuperscript{\blanket@apexlink{#5}{$\dagger$}}}%
+    \def\blanket@nx@marks{\blanket@dagger{\blanket@apexlink{#5}}}%
   }%
   \blanket@nx@begin{\IfBooleanTF{#2}{specialsolhead}{solhead}}{Exercise #5\blanket@nx@marks}{#4}%
 }{\end{proof}}
@@ -42,7 +42,7 @@
     \phantomsection\label{apex:#2}%
   }%
   \blanket@nx@begin{altsolhead}%
-    {Alternate \hyperref[ex:#2]{\textcolor{altsolhead}{#2}}}{#1}%
+    {Alternate #2\blanket@dagger{\hyperref[ex:#2]}}{#1}%
 }{\end{proof}}
 
 \renewcommand{\blanket@checkstarred}[1]{%
