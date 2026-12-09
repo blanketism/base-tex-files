@@ -1,6 +1,9 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{dummitstyle}[2026/12/05 v1.0 Settings for the Dummit and Foote manual]
 
+% Cannot print exercise statements for Dummit and Foote
+\RequirePackage{blanket-noexercise}
+
 % Manual Settings
 
 \newcommand{\bookauthor}{D\&F}
@@ -14,63 +17,5 @@
   ( \seq_use:Nn \l__blanket_cyc_seq {\ } )
 }
 \ExplSyntaxOff
-
-% Solution Headings
-%
-% This manual has no exercise statements: each solution's heading carries
-% the book number.
-%   \begin{sol}[*][!][Title]{N.M.K}, flags in either order
-%     !  special exercise: heading in the special color
-%     *  has an alternate solution in the appendix: a dagger links to it
-%   \begin{altsol}[Contributor]{N.M.K}: appendix entry, green heading linking back
-
-% Open the proof with the heading: #1 color, #2 number, #3 marks after the
-% number, #4 optional title.
-\newcommand{\blanket@dnf@begin}[4]{%
-  \IfValueTF{#4}{\def\blanket@dnf@title{\ (#4)}}{\let\blanket@dnf@title\@empty}%
-  \begin{proof}[\textcolor{#1}{\upshape\bfseries Exercise #2#3\blanket@dnf@title.}]%
-}
-
-\RenewDocumentEnvironment{sol}{s t! t* o m}{%
-  \phantomsection\def\@currentlabel{#5}\label{ex:#5}%
-  \let\blanket@dnf@marks\@empty
-  \blanket@ifstarred{#1}{#3}{#5}{%
-    \def\blanket@dnf@marks{\textsuperscript{\blanket@apexlink{#5}{$\dagger$}}}%
-  }%
-  \blanket@dnf@begin{\IfBooleanTF{#2}{basecolor}{black}}{#5}{\blanket@dnf@marks}{#4}%
-  \blanket@solfixline\@afterindentfalse\@afterheading % body unindented
-}{\end{proof}}
-
-% soliff, solenum and solitem open sol without a number, so they would fail
-% with an obscure error. Here sol already starts its body on a new line, and
-% sub-parts use subsolutions inside sol.
-\newcommand{\blanket@dnf@defunct}[1]{%
-  \PackageError{dummitstyle}{%
-    Environment `#1' is not used in this manual}%
-    {Use \string\begin{sol}{N.M.K}, with subsolutions for sub-parts.}%
-}
-\RenewDocumentEnvironment{soliff}{}{\blanket@dnf@defunct{soliff}}{}
-\RenewDocumentEnvironment{solenum}{}{\blanket@dnf@defunct{solenum}}{}
-\RenewDocumentEnvironment{solitem}{}{\blanket@dnf@defunct{solitem}}{}
-
-% Several altsol entries may share an exercise; the dagger links to the first.
-\NewDocumentEnvironment{altsol}{o m}{%
-  \ifcsdef{blanket@apex@used@#2}{}{%
-    \csgdef{blanket@apex@used@#2}{}%
-    \phantomsection\label{apex:#2}%
-  }%
-  \blanket@dnf@begin{ForestGreen}{\hyperref[ex:#2]{\textcolor{ForestGreen}{#2}}}{}{#1}%
-}{\end{proof}}
-
-\renewcommand{\blanket@checkstarred}[1]{%
-  \ifcsdef{blanket@apex@used@#1}{}{%
-    \PackageWarningNoLine{dummitstyle}{%
-      Starred solution `#1' has no altsol in the appendix}%
-  }%
-}
-
-% References: the key is the book number, so \exref prints it directly.
-\RenewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exerciseref}\hyperref[ex:#1]{Exercise~#1}}}
-\pdfstringdefDisableCommands{\def\exref#1{Exercise #1}}
 
 \endinput

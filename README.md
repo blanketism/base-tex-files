@@ -26,6 +26,8 @@ A manual starts with the book as a class option:
 ```
 To use the environments provided by `blanketmanual` without using my macros, adding the `nomacros` class option will skip loading the math macros from `shared/math-commands/`. However, themes still define their book's own notation (Axler's bold `\RR`, `\FF`, ..., D&F's `\cyc`).
 
+For books whose exercise statements can't be reprinted, the theme loads `blanket-noexercise`. Solutions are then headed by the book's number, `\begin{sol}{N.M.K}`, appendix entries use `altsol`, and the statement environments (`exercise`, `\appendixex`) give an error. The D&F theme does this.
+
 TeX has to find these files. Either clone this repo into a folder that's on your TeX search path (your local texmf tree), or clone it inside the manual as `mytexmf/` and set
 
 ```
