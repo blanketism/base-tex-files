@@ -3,81 +3,74 @@
 
 \RequirePackage{graphicx} % \scalebox in the semidirect product fix
 
-% Fixing Font Superscripts
-
-\newcommand*\blanket@supfactor{0.80}% < 1 lowers superscripts
-\def\blanket@lowersups#1{%
-    \expandafter\ifx\csname blanket@supsdone@\fontname#1\endcsname\relax
-        \global\expandafter\let\csname blanket@supsdone@\fontname#1\endcsname\@empty
-        \fontdimen13#1=\blanket@supfactor\fontdimen13#1%
-        \fontdimen14#1=\blanket@supfactor\fontdimen14#1%
-        \fontdimen15#1=\blanket@supfactor\fontdimen15#1%
+% Font Dimensions
+%
+% \fontdimen changes are global, so each font is changed once:
+% \blanket@fontonce{tag}{font}{code}.
+\newcommand*\blanket@fontonce[3]{%
+    \ifcsname blanket@#1@\fontname#2\endcsname\else
+        \expandafter\gdef\csname blanket@#1@\fontname#2\endcsname{}#3%
     \fi}
-\def\blanket@lowerallsups{%
-    \blanket@lowersups{\textfont2}\blanket@lowersups{\scriptfont2}\blanket@lowersups{\scriptscriptfont2}}
+% Apply #1 to the text, script and scriptscript fonts of math family #2.
+\newcommand*\blanket@allsizes[2]{#1{\textfont#2}#1{\scriptfont#2}#1{\scriptscriptfont#2}}
+
+% Lower superscripts.
+\newcommand*\blanket@supfactor{0.80}% < 1 lowers superscripts
+\newcommand*\blanket@lowersups[1]{\blanket@fontonce{supsdone}{#1}{%
+    \fontdimen13#1=\blanket@supfactor\fontdimen13#1%
+    \fontdimen14#1=\blanket@supfactor\fontdimen14#1%
+    \fontdimen15#1=\blanket@supfactor\fontdimen15#1}}
+\def\blanket@lowerallsups{\blanket@allsizes\blanket@lowersups2}
 \every@math@size\expandafter{\the\every@math@size\blanket@lowerallsups}
 \AtBeginDocument{\check@mathfonts\blanket@lowerallsups}
 
-\newdimen\accentlower \accentlower=1pt
-\newcommand*\blanket@acc@lowerfont[1]{%
-    \ifcsname blanket@acc@done@\fontname#1\endcsname\else
-        \expandafter\gdef\csname blanket@acc@done@\fontname#1\endcsname{}%
-        \fontdimen5#1=\dimexpr\fontdimen5#1+\accentlower\relax
-    \fi}
-\newcommand*\blanket@acc@lowerall{%
-    \blanket@acc@lowerfont{\textfont3}%
-    \blanket@acc@lowerfont{\scriptfont3}%
-    \blanket@acc@lowerfont{\scriptscriptfont3}}
-\everymath\expandafter{\the\everymath\blanket@acc@lowerall}
-\everydisplay\expandafter{\the\everydisplay\blanket@acc@lowerall}
+% Lower accents.
+\newdimen\blanket@accentlower \blanket@accentlower=1pt
+\newcommand*\blanket@loweracc[1]{\blanket@fontonce{accdone}{#1}{%
+    \fontdimen5#1=\dimexpr\fontdimen5#1+\blanket@accentlower\relax}}
+\def\blanket@lowerallacc{\blanket@allsizes\blanket@loweracc3}
+\everymath\expandafter{\the\everymath\blanket@lowerallacc}
+\everydisplay\expandafter{\the\everydisplay\blanket@lowerallacc}
 
-% --- Wide accents on a single token become narrow ones ---
+% Narrow Accents on Single Characters
+%
+% \widehat and \widetilde on a single lowercase letter, digit or lowercase
+% Greek letter give \hat and \tilde.
 
-\newif\if@blanket@accsingle
 \newif\if@blanket@acclower
 
-% Table of lowercase Greek names: \blanket@acc@lcgreek@\alpha, etc.
-% It matches on the name, so the \phi/\varphi swap in my-general-commands
-% doesn't matter.
+% Lowercase Greek names, matched by name (so the \phi/\varphi swap in
+% my-general-commands doesn't matter).
 \@for\blanket@acc@tmp:=alpha,beta,gamma,delta,epsilon,varepsilon,zeta,eta,%
     theta,vartheta,iota,kappa,varkappa,lambda,mu,nu,xi,pi,varpi,%
     rho,varrho,sigma,varsigma,tau,upsilon,phi,varphi,chi,psi,omega,%
     digamma\do{%
     \expandafter\let\csname blanket@acc@lcgreek@\@backslashchar\blanket@acc@tmp\endcsname\@empty}
 
-% Is #1 exactly one token?
-\newcommand*\blanket@acc@checksingle[1]{%
-    \@blanket@accsinglefalse
-    \if\relax\detokenize{#1}\relax\else                     % not empty
-        \if\relax\detokenize\expandafter{\@gobble#1}\relax    % exactly one token
-            \@blanket@accsingletrue
-        \fi
-    \fi}
-
-% Is #1 a single lowercase letter, digit, or lowercase Greek letter?
 \newcommand*\blanket@acc@checklower[1]{%
     \@blanket@acclowerfalse
-    \blanket@acc@checksingle{#1}%
-    \if@blanket@accsingle
+    \if\relax\detokenize{#1}\relax\else                       % not empty
+    \if\relax\detokenize\expandafter{\@gobble#1}\relax         % exactly one token
         \ifcat\relax\noexpand#1%                              % a control sequence...
-            \ifcsname blanket@acc@lcgreek@\string#1\endcsname         % ...that's lowercase Greek
+            \ifcsname blanket@acc@lcgreek@\string#1\endcsname     % ...that's lowercase Greek
                 \@blanket@acclowertrue
             \fi
         \else\ifcat a\noexpand#1%                             % a letter...
-            \ifnum\lccode`#1=`#1 \@blanket@acclowertrue\fi            % ...that is lowercase
+            \ifnum\lccode`#1=`#1 \@blanket@acclowertrue\fi        % ...that is lowercase
         \else\ifcat 0\noexpand#1%                             % an "other" char...
-            \ifnum`#1>`/ \ifnum`#1<`: \@blanket@acclowertrue\fi\fi    % ...that is 0-9
+            \ifnum`#1>`/ \ifnum`#1<`: \@blanket@acclowertrue\fi\fi % ...that is 0-9
         \fi\fi\fi
-    \fi}
+    \fi\fi}
 
-% Robust (\RenewDocumentCommand) so they survive section titles and the ToC.
+% \blanket@acc@narrow{wide}{copy of wide}{narrow}. Robust, so the accents
+% survive section titles and the ToC.
+\newcommand*\blanket@acc@narrow[3]{%
+    \NewCommandCopy#2#1%
+    \RenewDocumentCommand#1{m}{\blanket@acc@checklower{##1}%
+        \if@blanket@acclower#3{##1}\else#2{##1}\fi}}
 \AtBeginDocument{%
-    \NewCommandCopy\blanket@origwidetilde\widetilde
-    \RenewDocumentCommand\widetilde{m}{\blanket@acc@checklower{#1}%
-        \if@blanket@acclower\tilde{#1}\else\blanket@origwidetilde{#1}\fi}%
-    \NewCommandCopy\blanket@origwidehat\widehat
-    \RenewDocumentCommand\widehat{m}{\blanket@acc@checklower{#1}%
-        \if@blanket@acclower\hat{#1}\else\blanket@origwidehat{#1}\fi}%
+    \blanket@acc@narrow\widetilde\blanket@origwidetilde\tilde
+    \blanket@acc@narrow\widehat\blanket@origwidehat\hat
 }
 
 % Semidirect Product Fix
