@@ -1,56 +1,60 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-palette}[2026/12/05 v1.0 Colors for the solutions manuals]
+\ProvidesPackage{blanket-palette}[2026/12/05 v1.1 Colors for the solutions manuals]
 
 % Every color the manuals use is named here; the other packages refer to
 % these names only. A \colorlet takes the value its source has at that point,
-% so redefine basecolor before the colors derived from it.
+% so redefine the seed colors before the colors derived from them.
 
-% Base
+% Seed Colors
 
-\definecolor{basecolor}{HTML}{1B84CF}
-\colorlet{pagecolor}{ProcessBlue!2}
+\definecolor{maincolor}{HTML}{CC69E0}
+\definecolor{specialcolor}{HTML}{7C14E3}
+\definecolor{personalcolor}{HTML}{A6476F}
+
+% Setup
+
+\colorlet{pagecolor}{maincolor!7}
 
 % Links
 
-\colorlet{linkcolor}{basecolor}
-\colorlet{urlcolor}{red}
-\definecolor{exerciseref}{HTML}{8A36FF}
+\colorlet{linkcolor}{specialcolor}
+\colorlet{exrefcolor}{specialcolor!80}
 
 % Text Accents
 
-\colorlet{hintcolor}{basecolor!90!white}
-\colorlet{notecolor}{basecolor!75!white}
-\colorlet{remarkcolor}{basecolor!50!white}
-\definecolor{termcolor}{HTML}{5B78DE}
+\colorlet{termcolor}{maincolor}
+\colorlet{authorcolor}{maincolor!80!black}
+\colorlet{remarkcolor}{personalcolor}
 
 % Exercise Boxes
 
-\colorlet{exstripe}{basecolor}
-\colorlet{exframe}{gray!16}
-\colorlet{exback}{White}
+\colorlet{exstripe}{maincolor}
+\colorlet{exframe}{maincolor!35!gray!15!}
+\colorlet{exback}{white}
 \colorlet{extitle}{black}
+\colorlet{shadowcolor}{maincolor!50!gray}
 
 % Special Exercise Boxes
 
-\definecolor{specialexstripe}{HTML}{084085}
-\definecolor{specialexheader}{HTML}{D7E7FC}
-\colorlet{specialexback}{gray!3}
+\colorlet{specialexstripe}{specialcolor}
+\colorlet{specialexheader}{specialcolor!40!gray!20!}
+\colorlet{specialexback}{specialcolor!3!white}
 
 % Appendix Boxes and Alternate Solutions
 
-\colorlet{appendixstripe}{ForestGreen}
-\colorlet{appendixframe}{Green!20}
-\colorlet{altsolhead}{appendixstripe}
+\colorlet{appendixstripe}{personalcolor!35!white}
+\colorlet{appendixframe}{personalcolor!25!gray!10!}
+\colorlet{altsolhead}{personalcolor!65!gray}
 
 % Solution Headings
 
 \colorlet{solhead}{black}
-\colorlet{specialsolhead}{basecolor}
+\colorlet{specialsolhead}{specialcolor}
 
 % Lemma Boxes
 
 \colorlet{lemmaback}{white}
-\colorlet{lemmatitleback}{basecolor!15!white}
+\colorlet{lemmatitleback}{personalcolor!15!white}
 \colorlet{lemmatitle}{black}
 
 % Page and Link Colors
@@ -60,6 +64,7 @@
 \hypersetup{
   colorlinks=true,
   linkcolor=linkcolor,
-  urlcolor=urlcolor}
+  urlcolor=linkcolor
+}
 
 \endinput

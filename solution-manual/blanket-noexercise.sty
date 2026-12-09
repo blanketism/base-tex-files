@@ -82,7 +82,7 @@
 }{}
 
 % References: the key is the book number, so \exref prints it directly.
-\RenewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exerciseref}\hyperref[ex:#1]{Exercise~#1}}}
+\RenewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exrefcolor}\hyperref[ex:#1]{Exercise~#1}}}
 \pdfstringdefDisableCommands{\def\exref#1{Exercise #1}}
 
 \endinput

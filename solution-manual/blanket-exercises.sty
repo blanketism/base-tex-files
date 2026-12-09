@@ -23,7 +23,7 @@
   toptitle=2pt,
   bottomtitle=2pt,
   arc=0pt,
-  drop fuzzy shadow southeast,
+  drop shadow southeast=shadowcolor,
   boxrule=0pt,
   blanket@stripe=exstripe,
   borderline west={2.5pt}{0pt}{blanket@stripe},
@@ -73,13 +73,13 @@
 
 % #1 color, #2 label, #3 text. \bookauthor comes from the theme.
 \newcommand{\blanket@aside}[3]{{\color{#1}\textbf{#2.}}~{\em #3}}
-\newcommand{\hint}[1]{\blanket@aside{hintcolor}{\bookauthor~Hint}{#1}}
-\newcommand{\note}[1]{\blanket@aside{notecolor}{\bookauthor~Note}{#1}}
+\newcommand{\hint}[1]{\blanket@aside{authorcolor}{\bookauthor~Hint}{#1}}
+\newcommand{\note}[1]{\blanket@aside{authorcolor}{\bookauthor~Note}{#1}}
 
 % References
 
 % Robust so it can be used in headings; in PDF bookmarks it becomes plain text.
-\NewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exerciseref}\textup{\autoref{ex:#1}}}}
+\NewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exrefcolor}\textup{\autoref{ex:#1}}}}
 \pdfstringdefDisableCommands{\def\exref#1{Exercise \getrefnumber{ex:#1}}}
 \ExplSyntaxOn
 % Keep running heads from upper-casing the label key.
