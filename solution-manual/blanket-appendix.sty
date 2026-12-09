@@ -68,4 +68,7 @@
 }
 \AtEndDocument{\forlistloop\blanket@checkstarred\blanket@starredlist}
 
+% A contributed proof after \appendixex, headed by the contributor's name.
+\NewDocumentEnvironment{altproof}{m}{\begin{proof}[#1]\leavevmode}{\end{proof}}
+
 \endinput
