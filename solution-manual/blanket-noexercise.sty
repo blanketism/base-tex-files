@@ -16,7 +16,7 @@
 %     !  special exercise: heading in the special color
 %     *  has an alternate solution in the appendix: a dagger links to it
 %   \begin{altsol}[Contributor]{N.M.K}: appendix entry, green heading
-%     "Alternate to Exercise N.M.K" linking back
+%     "Alternate N.M.K" linking back
 
 % Open the proof with the heading: #1 color, #2 heading text, #3 optional
 % title. The body starts unindented on the next line.
@@ -42,7 +42,7 @@
     \phantomsection\label{apex:#2}%
   }%
   \blanket@nx@begin{altsolhead}%
-    {Alternate to \hyperref[ex:#2]{\textcolor{altsolhead}{Exercise~#2}}}{#1}%
+    {Alternate \hyperref[ex:#2]{\textcolor{altsolhead}{#2}}}{#1}%
 }{\end{proof}}
 
 \renewcommand{\blanket@checkstarred}[1]{%
