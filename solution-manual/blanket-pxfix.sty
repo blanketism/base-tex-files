@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{mynewpxfix}[2026/12/05 v1.0 Fixes for newpx math]
+\ProvidesPackage{blanket-pxfix}[2026/12/05 v1.0 Fixes for newpx math]
 
 \RequirePackage{graphicx} % \scalebox in the semidirect product fix
 
@@ -40,7 +40,7 @@
 \newif\if@blanket@acclower
 
 % Lowercase Greek names, matched by name (so the \phi/\varphi swap in
-% my-general-commands doesn't matter).
+% blanket-math-general doesn't matter).
 \@for\blanket@acc@tmp:=alpha,beta,gamma,delta,epsilon,varepsilon,zeta,eta,%
     theta,vartheta,iota,kappa,varkappa,lambda,mu,nu,xi,pi,varpi,%
     rho,varrho,sigma,varsigma,tau,upsilon,phi,varphi,chi,psi,omega,%
