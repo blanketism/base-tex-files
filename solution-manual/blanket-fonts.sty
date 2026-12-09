@@ -7,6 +7,8 @@
 \RequirePackage{blanket-pxfix}
 \RequirePackage{freemath}
 
+\AtBeginDocument{\fontdimen2\font=0.25em}
+
 % freemath turns a run of 2+ letters in math into the command of that name.
 % Runs that are also products of variables (TT\inv, QQ^\ast, c + id, w + xi,
 % gg\inv, ...) are kept as letters; the commands still work with a backslash.
