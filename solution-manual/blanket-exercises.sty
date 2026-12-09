@@ -7,18 +7,12 @@
 \RequirePackage{hyperref}
 \RequirePackage{refcount}
 
-% Starred exercises link to their appendix copy through \blanket@apexicon
-% and \blanket@markstarred, which blanket-appendix defines.
-
 % Counter Settings
 
 \newcounter{exercount}[subsection]
 \newcommand{\exercountautorefname}{Exercise}
 \renewcommand{\subsectionautorefname}{Section}
-
-% Book files may redefine \blanket@exerformat.
-\def\blanket@exerformat{\thesubsection.\arabic{exercount}}
-\renewcommand{\theexercount}{\blanket@exerformat}
+\renewcommand{\theexercount}{\thesubsection.\arabic{exercount}} % themes may change this
 
 % Box Styles
 
@@ -51,25 +45,24 @@
 
 \newtcbtheorem[use counter*=exercount]{exer}{Exercise}{blanket@exercise, blanket label fix}{ex}
 
-% Usage: \begin{exercise}[*][!][Title]{key}. The * and ! flags may be given
-% in either order. The body and the counters are stored so blanket-appendix
-% can re-typeset the exercise later.
+% Code that sets the counters an exercise's equation numbers can use back to
+% their current values. Stored with each exercise for blanket-appendix.
+\def\blanket@counters{%
+    \noexpand\setcounter{equation}{\the\value{equation}}%
+    \noexpand\setcounter{section}{\the\value{section}}%
+    \noexpand\setcounter{subsection}{\the\value{subsection}}%
+}
+
+% Usage: \begin{exercise}[*][!][Title]{key}, flags in either order.
+% A starred exercise gets a "+" linking to its appendix copy (blanket-appendix).
 \NewDocumentEnvironment{exercise}{s t! t* O{} m +b}{%
     \csgdef{blanket@apex@#5}{#6}%
-    \csxdef{blanket@apex@eq@#5}{\the\value{equation}}%
-    \csxdef{blanket@apex@sec@#5}{\the\value{section}}%
-    \csxdef{blanket@apex@subsec@#5}{\the\value{subsection}}%
+    \csxdef{blanket@apex@ctr@#5}{\blanket@counters}%
     \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={blanket@specialexercise}}}%
-    \IfBooleanTF{#1}{\@tempswatrue}{\IfBooleanTF{#3}{\@tempswatrue}{\@tempswafalse}}%
-    \if@tempswa\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
-    {% starred: the icon goes after the title, so \nameref gets the bare title
-        \blanket@markstarred{#5}%
-        \begin{exer}[blanket@thisexercise, after title={~\blanket@apexicon{#5}}]{#4}{#5}%
-    }{%
-        \begin{exer}[blanket@thisexercise]{#4}{#5}%
+    \blanket@ifstarred{#1}{#3}{#5}{% the "+" goes after the title, so \nameref gets the bare title
+        \tcbset{blanket@thisexercise/.append style={after title={~\blanket@apexlink{#5}{$+$}}}}%
     }%
-    #6%
-    \end{exer}%
+    \begin{exer}[blanket@thisexercise]{#4}{#5}#6\end{exer}%
 }{}
 
 % Statement Elements
@@ -78,9 +71,10 @@
 \setlist[subexercises, 1]{label=(\alph*)}
 \setlist[subexercises, 2]{label=(\roman*)}
 
-% \bookauthor comes from the book file.
-\newcommand{\hint}[1]{{\color{hintcolor}\textbf{\bookauthor~Hint.}}~{\em #1}}
-\newcommand{\note}[1]{{\color{notecolor}\textbf{\bookauthor~Note.}}~{\em #1}}
+% #1 color, #2 label, #3 text. \bookauthor comes from the theme.
+\newcommand{\blanket@aside}[3]{{\color{#1}\textbf{#2.}}~{\em #3}}
+\newcommand{\hint}[1]{\blanket@aside{hintcolor}{\bookauthor~Hint}{#1}}
+\newcommand{\note}[1]{\blanket@aside{notecolor}{\bookauthor~Note}{#1}}
 
 % References
 

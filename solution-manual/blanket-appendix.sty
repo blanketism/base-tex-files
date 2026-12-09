@@ -15,45 +15,34 @@
     before upper={\ifcsdef{blanket@apex@#1}{\blanket@replayexercise{#1}\par}{}},
 }
 
-% Re-typeset a stored exercise body in the appendix. Labels are dropped, and
-% equations get the same numbers as in the original (with their own hyperref
-% anchors) instead of fresh numbers. The section and subsection counters are
-% set back too, for themes whose equation numbers include them.
-\newcounter{blanket@savedeq}
-\newcounter{blanket@savedsec}
-\newcounter{blanket@savedsubsec}
+% Re-typeset a stored exercise body. Labels are dropped, and equations get
+% their original numbers (with their own hyperref anchors).
 \newcommand{\blanket@replayexercise}[1]{{%
     \let\label\@gobble
     \let\label@in@display\@gobble % amsmath uses this inside displays
-    \setcounter{blanket@savedeq}{\value{equation}}%
-    \setcounter{blanket@savedsec}{\value{section}}%
-    \setcounter{blanket@savedsubsec}{\value{subsection}}%
-    \setcounter{equation}{\csuse{blanket@apex@eq@#1}}%
-    \setcounter{section}{\csuse{blanket@apex@sec@#1}}%
-    \setcounter{subsection}{\csuse{blanket@apex@subsec@#1}}%
+    \edef\blanket@restorecounters{\blanket@counters}%
+    \csuse{blanket@apex@ctr@#1}%
     \def\theHequation{apex.#1.\arabic{equation}}%
     \csuse{blanket@apex@#1}%
-    \setcounter{equation}{\value{blanket@savedeq}}%
-    \setcounter{section}{\value{blanket@savedsec}}%
-    \setcounter{subsection}{\value{blanket@savedsubsec}}%
+    \blanket@restorecounters
 }}
 
 % Starred Exercises
 
-% The "+" only becomes a link once the appendix copy exists (from the
-% previous run), so a missing copy doesn't leave a dead link.
-\newcommand{\blanket@apexicon}[1]{%
-    \ifcsdef{r@apex:#1}{\hyperref[apex:#1]{$+$}}{$+$}%
+% #2, linked to the appendix copy of exercise #1 once that exists (from the
+% previous run), so the link is never dead.
+\newcommand{\blanket@apexlink}[2]{\ifcsdef{r@apex:#1}{\hyperref[apex:#1]{#2}}{#2}}
+
+% \blanket@ifstarred{s}{t*}{key}{code}: if either flag is set, run code and
+% record the key, so the end-of-document check can warn if it never gets
+% an appendix copy.
+\def\blanket@starredlist{}
+\newcommand{\blanket@ifstarred}[4]{%
+    \IfBooleanTF{#1}{\@firstofone}{\IfBooleanTF{#2}{\@firstofone}{\@gobble}}%
+        {\listgadd\blanket@starredlist{#3}#4}%
 }
 
-% Starred exercises are recorded so the end-of-document check can warn
-% about any that never got an \appendixex copy.
-\def\blanket@starredlist{}
-\newcommand{\blanket@markstarred}[1]{\listgadd\blanket@starredlist{#1}}
-
-% \appendixex{key}: copy an earlier exercise into the appendix. Warns instead
-% of printing an empty box when the exercise isn't defined yet, and skips a
-% second copy of the same exercise.
+% \appendixex{key}: copy an earlier exercise into the appendix, at most once.
 \newcommand{\appendixex}[1]{%
     \ifcsdef{blanket@apex@#1}{%
         \ifcsdef{blanket@apex@used@#1}{%
