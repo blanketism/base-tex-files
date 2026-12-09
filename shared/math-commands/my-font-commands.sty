@@ -1,29 +1,21 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{my-font-commands}[2026/12/05 v1.0 Letter-font shortcuts]
 
+% \AA and \SS are text commands; they keep that meaning outside math.
 \let\blanket@textAA\AA \let\AA\relax
 \let\blanket@textSS\SS \let\SS\relax
 
-\@tfor\blanket@bb@cal:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
-    \begingroup\edef\x{
-        \endgroup
-        \noexpand\newcommand\expandafter\noexpand\csname\blanket@bb@cal\blanket@bb@cal\endcsname
-            {{\noexpand\mathbb{\blanket@bb@cal}}}%
-        \noexpand\newcommand\expandafter\noexpand\csname\blanket@bb@cal\blanket@bb@cal\blanket@bb@cal\endcsname
-            {{\noexpand\mathcal{\blanket@bb@cal}}}%
-    }
-\x}
+% \AA is \mathbb{A}, \AAA is \mathcal{A}, \aF is \mathfrak{a}.
+\def\blanket@newletter#1{%
+    \expandafter\newcommand\csname#1#1\endcsname{{\mathbb{#1}}}%
+    \expandafter\newcommand\csname#1#1#1\endcsname{{\mathcal{#1}}}}
+\def\blanket@newfrak#1{\expandafter\newcommand\csname#1F\endcsname{\mathfrak{#1}}}
+\@tfor\blanket@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{\expandafter\blanket@newletter\blanket@L}
+\@tfor\blanket@L:=ABCDEGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{\expandafter\blanket@newfrak\blanket@L}
+\newcommand{\FFr}{\mathfrak{F}} % \FF is taken by \mathbb{F}
 
 \let\blanket@mathAA\AA \let\blanket@mathSS\SS
 \DeclareRobustCommand\AA{\ifmmode\blanket@mathAA\else\blanket@textAA\fi}
 \DeclareRobustCommand\SS{\ifmmode\blanket@mathSS\else\blanket@textSS\fi}
-
-\@tfor\blanket@frak:=ABCDEGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{%
-    \begingroup\edef\x{
-        \endgroup
-        \noexpand\newcommand\expandafter\noexpand\csname\blanket@frak F\endcsname{\noexpand\mathfrak{\blanket@frak}}%
-    }
-\x}
-\newcommand{\FFr}{\mathfrak{F}} % Special case for F in fraktur due to \FF with above loop
 
 \endinput

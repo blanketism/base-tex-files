@@ -1,26 +1,19 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{blanket-fonts}[2026/12/05 v1.0 Fonts for the solutions manuals]
 
-% Load before blanket-math, so the macros see these font commands.
-
 \RequirePackage{newpxtext}
 \RequirePackage{newpxmath}
 \RequirePackage{widebar-notmine}
 \RequirePackage{mynewpxfix}
 \RequirePackage{freemath}
 
-% freemath turns any run of 2+ letters in math into the command of that name,
-% if one exists. Letter-font shortcuts and short operator names collide with
-% products of variables (TT\inv, QQ^\ast, c + id, w + xi, gg\inv, ...), so keep
-% those runs as letters. The commands still work when written with a backslash.
-\@tfor\blanket@fm@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
-    \expandafter\freemathblacklist\csname\blanket@fm@L\blanket@fm@L\endcsname
-    \expandafter\freemathblacklist\csname\blanket@fm@L\blanket@fm@L\blanket@fm@L\endcsname
-    \expandafter\freemathblacklist\csname\blanket@fm@L F\endcsname
-}
-\@tfor\blanket@fm@L:=abcdefghijklmnopqrstuvwxyz\do{%
-    \expandafter\freemathblacklist\csname\blanket@fm@L F\endcsname
-}
+% freemath turns a run of 2+ letters in math into the command of that name.
+% Runs that are also products of variables (TT\inv, QQ^\ast, c + id, w + xi,
+% gg\inv, ...) are kept as letters; the commands still work with a backslash.
+\def\blanket@fm@nolist#1{\expandafter\freemathblacklist\csname#1\endcsname}
+\def\blanket@fm@upper#1{\blanket@fm@nolist{#1#1}\blanket@fm@nolist{#1#1#1}\blanket@fm@nolist{#1F}}
+\@tfor\blanket@fm@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{\expandafter\blanket@fm@upper\blanket@fm@L}
+\@tfor\blanket@fm@L:=abcdefghijklmnopqrstuvwxyz\do{\blanket@fm@nolist{\blanket@fm@L F}}
 \freemathblacklist\FFr
 \freemathblacklist\xi \freemathblacklist\Xi
 \freemathblacklist\ip \freemathblacklist\id
@@ -42,6 +35,5 @@
     \RenewDocumentCommand{\bar}{m}{\blanket@bar@plain{#1}}%
     \RenewDocumentCommand{\widebar}{m}{\blanket@bar@plain{#1}}%
 }
-
 
 \endinput
