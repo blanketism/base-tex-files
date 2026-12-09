@@ -21,7 +21,7 @@ Upon request, I have made the repository public so that contributors to the manu
 A manual starts with the book as a class option:
 
 ```latex
-\documentclass[book-name]{blanketmanual}   % where book_name is axler, dummit, or future supported books
+\documentclass[book-name]{blanketmanual}   % where book-name is axler, dummit, or future supported books
 \freemathon
 ```
 To use the environments provided by `blanketmanual` without using my macros, adding the `nomacros` class option will skip loading the math macros from `shared/math-commands/`. However, themes still define their book's own notation (Axler's bold `\RR`, `\FF`, ..., D&F's `\cyc`).
@@ -53,4 +53,4 @@ This work has the LPPL maintenance status `maintained`. The Current Maintainer o
 
 Copyright © 2026 blanketism
 
-This work consists of all files in this repository except those in `external/`, which keep their own licenses (below).
+This work consists of all files in this repository except those in `external/`, which keep their own licenses (see [Credits](#credits)).
