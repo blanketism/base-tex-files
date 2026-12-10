@@ -26,8 +26,6 @@ A manual starts with the book as a class option:
 ```
 To use the environments provided by `blanketmanual` without using my macros, adding the `nomacros` class option will skip loading the math macros from `shared/math-commands/`. However, themes still define their book's own notation (Axler's bold `\RR`, `\FF`, ..., D&F's `\cyc`).
 
-For books whose exercise statements can't be reprinted, the theme loads `blanket-noexercise`. Solutions are then headed by the book's number, `\begin{sol}{N.M.K}`, appendix entries use `altsol`, and the statement environments (`exercise`, `\appendixex`) and `altproof` give an error. The D&F theme does this.
-
 TeX has to find these files. Either clone this repo into a folder that's on your TeX search path (your local texmf tree), or clone it inside the manual as `mytexmf/` and set
 
 ```
@@ -35,6 +33,26 @@ TEXINPUTS=.:./mytexmf//:
 ```
 
 That's what each manual's GitHub Actions workflow does. It checks out the default branch without pinning a commit, so a change here shows up in the next build of both manuals.
+
+### Palettes
+
+The `palette` class option picks the colors: `orchid` (the default), `ocean`, `forest`, or `ember`.
+
+```latex
+\documentclass[axler, palette=ocean]{blanketmanual}
+```
+
+To build another palette without editing the manual, pass the option on the command line:
+
+```
+pdflatex -jobname=axler-ladr-exercises-ocean "\PassOptionsToClass{palette=ocean}{blanketmanual}\input{axler-ladr-exercises}"
+```
+
+Each palette is a file in `solution-manual/palettes/` that sets five seed colors: `maincolor`, `specialcolor`, `personalcolor`, `paper` (the background) and `ink` (the text). Every other color is derived from them at `\begin{document}`, so redefining a seed in the preamble works too.
+
+### Manuals Without Exercise Statements
+
+For books whose exercise statements can't be reprinted, the theme loads `blanket-noexercise`. Solutions are then headed by the book's number, `\begin{sol}{N.M.K}`, appendix entries use `altsol`, and the statement environments (`exercise`, `\appendixex`) and `altproof` give an error. The D&F theme does this.
 
 ### A Note on freemath
 

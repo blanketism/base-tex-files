@@ -2,8 +2,10 @@
 \ProvidesPackage{blanket-palette}[2026/12/10 v2.0 Colors for the solutions manuals]
 
 % Every color the manuals use is named here; the other packages refer to
-% these names only. The roles are derived from five seed colors at
-% \begin{document}, so the theme or the preamble can still redefine a seed.
+% these names only. A palette (palettes/blanket-palette-<name>.sty, chosen by
+% the class's palette option) sets five seed colors. The roles are derived
+% from them at \begin{document}, so the theme or the preamble can still
+% redefine a seed.
 
 \RequirePackage{etoolbox}
 \RequirePackage{xcolor}
@@ -11,11 +13,15 @@
 
 % Seed Colors
 
-\definecolor{maincolor}{HTML}{CC69E0}
-\definecolor{specialcolor}{HTML}{7C14E3}
-\definecolor{personalcolor}{HTML}{A6476F}
-\colorlet{paper}{white}
-\colorlet{ink}{black}
+\providecommand\blanket@palette{}
+\ifdefempty\blanket@palette{\def\blanket@palette{orchid}}{}
+
+\IfFileExists{blanket-palette-\blanket@palette.sty}{}{%
+  \PackageError{blanket-palette}{Unknown palette `\blanket@palette'}%
+    {There is no blanket-palette-\blanket@palette.sty. Using orchid.}%
+  \def\blanket@palette{orchid}%
+}
+\RequirePackage{blanket-palette-\blanket@palette}
 
 % Roles
 

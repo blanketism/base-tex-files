@@ -3,13 +3,15 @@
 
 % Options
 
-\DeclareOption{axler}{\def\blanket@theme{axlerstyle}}
-\DeclareOption{dummit}{\def\blanket@theme{dummitstyle}}
-
 \newif\ifblanket@nomacros
-\DeclareOption{nomacros}{\blanket@nomacrostrue}
-\DeclareOption*{\PassOptionsToClass{\CurrentOption}{extarticle}}
-\ProcessOptions\relax
+\DeclareKeys[blanketmanual]{
+  axler .code = \def\blanket@theme{axlerstyle},
+  dummit .code = \def\blanket@theme{dummitstyle},
+  nomacros .code = \blanket@nomacrostrue,
+  palette .store = \blanket@palette, % read by blanket-palette
+  unknown .code = \PassOptionsToClass{\CurrentOption}{extarticle},
+}
+\ProcessKeyOptions[blanketmanual]
 
 \ifdefined\blanket@theme\else
   \ClassError{blanketmanual}{No theme specified}%
