@@ -15,6 +15,9 @@
 
 \providecommand\blanket@palette{}
 \ifdefempty\blanket@palette{\def\blanket@palette{orchid}}{}
+\newcommand\blanket@paletteoverrides{}
+% Role changes a palette makes after the derivation.
+\newcommand\blanketpaletteoverrides[1]{\appto\blanket@paletteoverrides{#1}}
 
 \IfFileExists{blanket-palette-\blanket@palette.sty}{}{%
   \PackageError{blanket-palette}{Unknown palette `\blanket@palette'}%
@@ -57,6 +60,7 @@
   \colorlet{lemmaback}{paper}%
   \colorlet{lemmatitleback}{personalcolor!15!paper}%
   \colorlet{lemmatitle}{ink}%
+  \blanket@paletteoverrides
 }
 
 % Page, Text and Link Colors

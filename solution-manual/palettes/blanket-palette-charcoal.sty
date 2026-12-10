@@ -1,0 +1,18 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{blanket-palette-charcoal}[2026/12/10 v1.0 Charcoal palette (dark)]
+
+\definecolor{maincolor}{HTML}{B4B8BF}
+\definecolor{specialcolor}{HTML}{E5484D}
+\definecolor{personalcolor}{HTML}{D4857A}
+\definecolor{paper}{HTML}{1E1F22}
+\definecolor{ink}{HTML}{EDEAE3}
+
+% Silver is too close to the text for terms and hints; a shadow must be
+% darker than the page to read on a dark one.
+\blanketpaletteoverrides{%
+  \colorlet{termcolor}{specialcolor!75!black}%
+  \colorlet{authorcolor}{specialcolor!75!black}%
+  \colorlet{shadowcolor}{black!70!paper}%
+}
+
+\endinput

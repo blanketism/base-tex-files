@@ -36,10 +36,10 @@ That's what each manual's GitHub Actions workflow does. It checks out the defaul
 
 ### Palettes
 
-The `palette` class option picks the colors: `orchid` (the default), `ocean`, `forest`, or `ember`.
+The `palette` class option picks the colors: `orchid` (the default), `ocean`, `forest`, `ember`, or `charcoal` (dark mode).
 
 ```latex
-\documentclass[axler, palette=ocean]{blanketmanual}
+\documentclass[axler, palette=charcoal]{blanketmanual}
 ```
 
 To build another palette without editing the manual, pass the option on the command line:
@@ -48,7 +48,7 @@ To build another palette without editing the manual, pass the option on the comm
 pdflatex -jobname=axler-ladr-exercises-ocean "\PassOptionsToClass{palette=ocean}{blanketmanual}\input{axler-ladr-exercises}"
 ```
 
-Each palette is a file in `solution-manual/palettes/` that sets five seed colors: `maincolor`, `specialcolor`, `personalcolor`, `paper` (the background) and `ink` (the text). Every other color is derived from them at `\begin{document}`, so redefining a seed in the preamble works too.
+Each palette is a file in `solution-manual/palettes/` that sets five seed colors: `maincolor`, `specialcolor`, `personalcolor`, `paper` (the background) and `ink` (the text). Every other color is derived from them at `\begin{document}`, so redefining a seed in the preamble works too. A palette can change a derived color with `\blanketpaletteoverrides{...}`; see `blanket-palette-charcoal.sty`.
 
 ### Manuals Without Exercise Statements
 
