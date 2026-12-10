@@ -1,65 +1,67 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-palette}[2026/12/05 v1.1 Colors for the solutions manuals]
+\ProvidesPackage{blanket-palette}[2026/12/10 v2.0 Colors for the solutions manuals]
 
 % Every color the manuals use is named here; the other packages refer to
-% these names only. A \colorlet takes the value its source has at that point,
-% so redefine the seed colors before the colors derived from them.
+% these names only. The roles are derived from five seed colors at
+% \begin{document}, so the theme or the preamble can still redefine a seed.
+
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
 
 % Seed Colors
 
 \definecolor{maincolor}{HTML}{CC69E0}
 \definecolor{specialcolor}{HTML}{7C14E3}
 \definecolor{personalcolor}{HTML}{A6476F}
+\colorlet{paper}{white}
+\colorlet{ink}{black}
 
-% Setup
+% Roles
 
-\colorlet{pagecolor}{maincolor!7}
+\newcommand\blanket@deriveroles{%
+  % Setup
+  \colorlet{pagecolor}{maincolor!7!paper}%
+  \colorlet{bodytext}{ink}%
+  % Links
+  \colorlet{linkcolor}{specialcolor}%
+  \colorlet{exrefcolor}{specialcolor!80!paper}%
+  % Text Accents
+  \colorlet{termcolor}{maincolor}%
+  \colorlet{authorcolor}{maincolor!80!ink}%
+  \colorlet{remarkcolor}{personalcolor}%
+  % Exercise Boxes
+  \colorlet{exstripe}{maincolor}%
+  \colorlet{exframe}{maincolor!35!gray!15!paper}%
+  \colorlet{exback}{paper}%
+  \colorlet{extitle}{ink}%
+  \colorlet{shadowcolor}{maincolor!50!gray}%
+  % Special Exercise Boxes
+  \colorlet{specialexstripe}{specialcolor}%
+  \colorlet{specialexheader}{specialcolor!40!gray!20!paper}%
+  \colorlet{specialexback}{specialcolor!3!paper}%
+  % Appendix Boxes and Alternate Solutions
+  \colorlet{appendixstripe}{personalcolor!35!paper}%
+  \colorlet{appendixframe}{personalcolor!25!gray!10!paper}%
+  \colorlet{altsolhead}{personalcolor!65!gray}%
+  % Solution Headings
+  \colorlet{solhead}{ink}%
+  \colorlet{specialsolhead}{specialcolor}%
+  % Lemma Boxes
+  \colorlet{lemmaback}{paper}%
+  \colorlet{lemmatitleback}{personalcolor!15!paper}%
+  \colorlet{lemmatitle}{ink}%
+}
 
-% Links
+% Page, Text and Link Colors
 
-\colorlet{linkcolor}{specialcolor}
-\colorlet{exrefcolor}{specialcolor!80}
-
-% Text Accents
-
-\colorlet{termcolor}{maincolor}
-\colorlet{authorcolor}{maincolor!80!black}
-\colorlet{remarkcolor}{personalcolor}
-
-% Exercise Boxes
-
-\colorlet{exstripe}{maincolor}
-\colorlet{exframe}{maincolor!35!gray!15!}
-\colorlet{exback}{white}
-\colorlet{extitle}{black}
-\colorlet{shadowcolor}{maincolor!50!gray}
-
-% Special Exercise Boxes
-
-\colorlet{specialexstripe}{specialcolor}
-\colorlet{specialexheader}{specialcolor!40!gray!20!}
-\colorlet{specialexback}{specialcolor!3!white}
-
-% Appendix Boxes and Alternate Solutions
-
-\colorlet{appendixstripe}{personalcolor!35!white}
-\colorlet{appendixframe}{personalcolor!25!gray!10!}
-\colorlet{altsolhead}{personalcolor!65!gray}
-
-% Solution Headings
-
-\colorlet{solhead}{black}
-\colorlet{specialsolhead}{specialcolor}
-
-% Lemma Boxes
-
-\colorlet{lemmaback}{white}
-\colorlet{lemmatitleback}{personalcolor!15!white}
-\colorlet{lemmatitle}{black}
-
-% Page and Link Colors
-
-\pagecolor{pagecolor}
+% begindocument/before runs ahead of xcolor's begindocument code, which
+% makes the current color the one \normalcolor (headers, footers) returns to.
+\AddToHook{begindocument/before}{%
+  \blanket@deriveroles
+  \pagecolor{pagecolor}%
+  \color{bodytext}%
+}
 
 \hypersetup{
   colorlinks=true,
