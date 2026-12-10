@@ -1,8 +1,7 @@
 name: Test-compile the manuals
 
-# The manuals always build against the latest base-tex-files, so a change here
-# can break them without anyone noticing until their next push. This compiles
-# each manual against this commit. It deploys nothing.
+# The manuals build against the latest base-tex-files, so compile both
+# against this commit to catch breakage early. Deploys nothing.
 
 on:
   push:

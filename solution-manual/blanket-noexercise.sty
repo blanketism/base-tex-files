@@ -1,9 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{blanket-noexercise}[2026/12/09 v1.0 Solutions without exercise statements]
 
-% For books whose exercise statements cannot be reprinted. A theme loads this
-% package; it replaces the statement-based environments, so a manual that
-% prints statements (exercise boxes, unnumbered sol) must not load it.
+% For books whose exercise statements cannot be reprinted; loaded by the
+% theme. Replaces the statement-based environments.
 
 \RequirePackage{blanket-exercises}
 \RequirePackage{blanket-appendix}
@@ -11,15 +10,14 @@
 
 % Solution Headings
 %
-% Each solution's heading carries the book number.
 %   \begin{sol}[*][!][Title]{N.M.K}, flags in either order
-%     !  special exercise: heading in the special color
-%     *  has an alternate solution in the appendix: a dagger links to it
-%   \begin{altsol}[Contributor]{N.M.K}: appendix entry, green heading
-%     "Alternate N.M.K", a dagger linking back
+%     !  heading in the special color
+%     *  a dagger links to the appendix entry
+%   \begin{altsol}[Contributor]{N.M.K}: appendix entry "Alternate N.M.K",
+%     a dagger linking back
 
-% Open the proof with the heading: #1 color, #2 heading text, #3 optional
-% title. The body starts unindented on the next line.
+% Open the proof: #1 color, #2 heading, #3 optional title. The body starts
+% unindented on the next line.
 \newcommand{\blanket@nx@begin}[3]{%
   \IfValueTF{#3}{\def\blanket@nx@title{\ (#3)}}{\let\blanket@nx@title\@empty}%
   \begin{proof}[\textcolor{#1}{\upshape\bfseries #2\blanket@nx@title.}]%
@@ -54,10 +52,8 @@
 
 % Unavailable Environments
 %
-% exercise and \appendixex print statements, and altproof follows an
-% \appendixex copy; altsol does its job here. soliff, solenum and solitem open
-% sol without a number, so they would fail with an obscure error; here sol
-% already starts its body on a new line, and sub-parts use subsolutions.
+% exercise, \appendixex and altproof need statements (altsol replaces them);
+% soliff, solenum and solitem would open sol without a number.
 \newcommand{\blanket@nx@unavailable}[2]{%
   \PackageError{blanket-noexercise}{%
     `#1' is not available in this manual}{#2}%

@@ -45,17 +45,15 @@
 
 \newtcbtheorem[use counter*=exercount]{exer}{Exercise}{blanket@exercise, blanket label fix}{ex}
 
-% Code that sets the counters an exercise's equation numbers can use back to
-% their current values. Stored with each exercise for blanket-appendix.
+% Restores the counters equation numbers use; saved per exercise for blanket-appendix.
 \def\blanket@counters{%
   \noexpand\setcounter{equation}{\the\value{equation}}%
   \noexpand\setcounter{section}{\the\value{section}}%
   \noexpand\setcounter{subsection}{\the\value{subsection}}%
 }
 
-% Usage: \begin{exercise}[*][!][Title]{key}, flags in either order.
-% A starred exercise gets a dagger on its number, linking to its appendix copy
-% (blanket-appendix).
+% \begin{exercise}[*][!][Title]{key}, flags in either order. * puts a dagger
+% on the number, linking to the appendix copy.
 \newcommand{\blanket@dagger}[1]{\textsuperscript{#1{$\dagger$}}}
 \NewDocumentEnvironment{exercise}{s t! t* O{} m +b}{%
   \csgdef{blanket@apex@#5}{#6}%
@@ -82,7 +80,7 @@
 
 % References
 
-% Robust so it can be used in headings; in PDF bookmarks it becomes plain text.
+% Robust, for headings; plain text in bookmarks.
 \NewDocumentCommand{\exref}{m}{{\hypersetup{linkcolor=exrefcolor}\textup{\autoref{ex:#1}}}}
 \pdfstringdefDisableCommands{\def\exref#1{Exercise \getrefnumber{ex:#1}}}
 \ExplSyntaxOn

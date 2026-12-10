@@ -1,7 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{blanket-base}[2026/12/05 v1.0 Core packages and fixes for the solutions manuals]
 
-% The class passes its `draft' option on to this package.
+% `draft' arrives as a class option.
 \newif\if@blanket@draft
 \DeclareOption{draft}{\@blanket@drafttrue}
 \ProcessOptions\relax
@@ -27,16 +27,15 @@
 
 % Labels Inside Numbered Boxes
 %
-% tcolorbox steps a box's counter in a group that ends before the body, so a
-% \label in the body would get the section's number. This style carries the
-% box's label over into the body.
+% tcolorbox steps the counter in a group that ends before the body, so a
+% \label there would get the section's number; carry the box's label in.
 
 \tcbset{blanket label fix/.style={
   phantom={\global\let\blanket@savedlabel\@currentlabel},
   before upper={\let\@currentlabel\blanket@savedlabel},
 }}
 
-% Accents in PDF bookmarks, which can't show them
+% Bookmarks can't show accents
 
 \pdfstringdefDisableCommands{%
   \def\bar#1{#1}%

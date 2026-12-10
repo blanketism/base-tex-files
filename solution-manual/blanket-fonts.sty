@@ -23,9 +23,8 @@
 \freemathblacklist\sp \freemathblacklist\sb % superscript and subscript
 \freemathblacklist\lq \freemathblacklist\rq % quote characters
 
-% \widebar breaks while freemath is on (letters then have math code "8000),
-% so \bar and \widebar run it with freemath off, then turn it back on for
-% the argument.
+% \widebar breaks under freemath (letters have math code "8000), so run it
+% with freemath off and turn it back on for the argument.
 \NewCommandCopy{\blanket@widebar}{\widebar}
 \newcommand{\blanket@bar@plain}[1]{%
   \ifnum\mathcode`a="8000 \expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi

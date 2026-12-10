@@ -20,8 +20,7 @@
 \renewcommand{\@pnumwidth}{2.7em}
 \renewcommand{\@tocrmarg}{3.7em}
 
-% The footer links to the ToC once its label exists (from the previous run),
-% so the link is never dead.
+% Footer link to the ToC, once its label exists.
 \AddToHook{cmd/tableofcontents/before}{\phantomsection\label{blanket@toc}}
 \fancyfoot[R]{%
   \@ifundefined{r@blanket@toc}{}{\hyperref[blanket@toc]{Table of Contents}}%

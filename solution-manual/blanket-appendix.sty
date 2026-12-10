@@ -14,8 +14,8 @@
   before upper={\ifcsdef{blanket@apex@#1}{\blanket@replayexercise{#1}\par}{}},
 }
 
-% Re-typeset a stored exercise body. Labels are dropped, and equations get
-% their original numbers (with their own hyperref anchors).
+% Re-typeset a stored exercise body: labels dropped, equations keep their
+% numbers (with new anchors).
 \newcommand{\blanket@replayexercise}[1]{{%
   \let\label\@gobble
   \let\label@in@display\@gobble % amsmath uses this inside displays
@@ -28,13 +28,11 @@
 
 % Starred Exercises
 
-% #2, linked to the appendix copy of exercise #1 once that exists (from the
-% previous run), so the link is never dead.
+% #2, linked to exercise #1's appendix copy once its label exists.
 \newcommand{\blanket@apexlink}[2]{\ifcsdef{r@apex:#1}{\hyperref[apex:#1]{#2}}{#2}}
 
 % \blanket@ifstarred{s}{t*}{key}{code}: if either flag is set, run code and
-% record the key, so the end-of-document check can warn if it never gets
-% an appendix copy.
+% record the key for the end-of-document check.
 \def\blanket@starredlist{}
 \newcommand{\blanket@ifstarred}[4]{%
   \IfBooleanTF{#1}{\@firstofone}{\IfBooleanTF{#2}{\@firstofone}{\@gobble}}%
