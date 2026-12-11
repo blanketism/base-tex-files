@@ -20,9 +20,9 @@ jobs:
       matrix:
         include:
           - repo: Axler-Solutions
-            root: axler-ladr-exercises
+            root: axler-ladr-solutions
           - repo: Dummit-Foote-Solutions
-            root: dummit-foote-aa-exercises
+            root: dummit-foote-aa-solutions
           - repo: Folland-Solutions
             root: folland-ramtta-solutions
     steps:
