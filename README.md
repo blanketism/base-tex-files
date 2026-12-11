@@ -29,7 +29,7 @@ To use the environments provided by `blanketmanual` without using my macros, add
 
 ### Math Subjects
 
-Every manual gets the general macros and the letter-font shortcuts. The rest are split by subject, one package each in `shared/math-commands/`: `linear` (linear algebra), `algebra` (abstract algebra), `analysis` and `statistics`. Each theme loads only its book's subjects: Axler `linear`, D&F `algebra` and `linear`, Folland `analysis`.
+Every manual gets the general macros and the letter-font shortcuts. The rest are split by subject, one package each in `shared/math-commands/`: `linear` (linear algebra), `algebra` (abstract algebra), `analysis` and `statistics`. Each theme loads only its book's subjects: Axler `linear`, D&F `algebra` and `linear`, Folland `analysis`. A macro can mean different things in different subjects: `\out` and `\inn` are $\operatorname{Out}$ and $\operatorname{Inn}$ in `algebra`, and the outer- and inner-measure stars ($\mu^\ast$, $\mu_\ast$) in `analysis`.
 
 TeX has to find these files. Either clone this repo into a folder that's on your TeX search path (your local texmf tree), or clone it inside the manual as `mytexmf/` and set
 

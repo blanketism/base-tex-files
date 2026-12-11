@@ -1,10 +1,12 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-math-analysis}[2026/12/05 v1.0 Analysis macros]
+\ProvidesPackage{blanket-math-analysis}[2026/12/11 v1.1 Analysis macros]
 
 \NewDocumentCommand{\ball}{m m}{\BBB_{#1}(#2)}
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator*{\argmin}{\arg\mkern1mu\min}
 \DeclareMathOperator*{\argmax}{\arg\mkern1mu\max}
+\newcommand{\inn}{_\ast} % inner measure
+\newcommand{\out}{^\ast} % outer measure
 
 \endinput
