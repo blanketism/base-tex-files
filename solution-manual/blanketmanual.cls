@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{blanketmanual}[2026/12/05 v1.0 Solutions manual class]
+\ProvidesClass{blanketmanual}[2026/12/11 v1.1 Solutions manual class]
 
 % Options
 
@@ -28,15 +28,23 @@
 \lineskiplimit=-4pt
 \RequirePackage{blanket-layout}
 \RequirePackage{blanket-base}
-\RequirePackage{blanket-fonts} % before blanket-math, whose macros use its font commands
+\RequirePackage{blanket-fonts} % before the math macros, which use its font commands
 \RequirePackage{blanket-palette}
 \ifblanket@nomacros\else
-  \RequirePackage{blanket-math}
+  \RequirePackage{blanket-math-general}
+  \RequirePackage{blanket-math-font}
 \fi
 \RequirePackage{blanket-exercises}
 \RequirePackage{blanket-appendix}
 \RequirePackage{blanket-lemma}
 \RequirePackage{blanket-solutions}
+
+% For the theme: \blanket@subjects{algebra,linear} loads blanket-math-<subject>.
+\newcommand{\blanket@subjects}[1]{%
+  \ifblanket@nomacros\else
+    \@for\blanket@subject:=#1\do{\RequirePackage{blanket-math-\blanket@subject}}%
+  \fi
+}
 \RequirePackage{\blanket@theme}
 
 \endinput

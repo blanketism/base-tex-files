@@ -27,6 +27,10 @@ A manual starts with the book as a class option:
 ```
 To use the environments provided by `blanketmanual` without using my macros, adding the `nomacros` class option will skip loading the math macros from `shared/math-commands/`. However, themes still define their book's own notation (Axler's bold `\RR`, `\FF`, ..., D&F's `\cyc`).
 
+### Math Subjects
+
+Every manual gets the general macros and the letter-font shortcuts. The rest are split by subject, one package each in `shared/math-commands/`: `linear` (linear algebra), `algebra` (abstract algebra), `analysis` and `statistics`. Each theme loads only its book's subjects: Axler `linear`, D&F `algebra` and `linear`, Folland `analysis`.
+
 TeX has to find these files. Either clone this repo into a folder that's on your TeX search path (your local texmf tree), or clone it inside the manual as `mytexmf/` and set
 
 ```

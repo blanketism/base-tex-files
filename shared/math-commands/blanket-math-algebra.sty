@@ -1,20 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-math-algebra}[2026/12/05 v1.0 Algebra macros]
-
-% Linear Algebra Commands
-
-\DeclareMathOperator{\colrank}{column\mkern1mu rank}
-\DeclareMathOperator{\diag}{diag}
-\NewDocumentCommand{\lin}{m}{\LLL(#1)}
-\DeclareMathOperator{\nul}{null}
-\DeclareMathOperator{\range}{range}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator{\rowrank}{row\mkern1mu rank}
-\DeclareMathOperator{\spn}{span}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\volume}{volume}
-
-% Abstract Algebra Commands
+\ProvidesPackage{blanket-math-algebra}[2026/12/11 v1.1 Abstract algebra macros]
 
 \DeclareMathOperator{\aut}{Aut}
 \DeclareMathOperator{\cha}{char}
@@ -26,10 +11,10 @@
 \DeclareMathOperator{\inn}{Inn}
 \NewDocumentCommand{\intmod}{O{n}}{\ZZ/{#1}\ZZ}
 \DeclareMathOperator{\lcm}{lcm}
-\newcommand{\nsub}{\trianglelefteq} % not \let: follows redefinitions
+\newcommand{\nsub}{\trianglelefteq}
 \DeclareMathOperator{\orb}{Orb}
 \DeclareMathOperator{\out}{Out}
-\newcommand{\sdp}{\rtimes} % not \let: follows the fixed \rtimes
+\newcommand{\sdp}{\rtimes}
 \DeclareMathOperator{\SL}{SL}
 \DeclareMathOperator{\stab}{Stab}
 \newcommand{\syl}{\smash[b]{\operatorname{Syl}}}
