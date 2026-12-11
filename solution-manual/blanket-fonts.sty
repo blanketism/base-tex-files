@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-fonts}[2026/12/05 v1.0 Fonts for the solutions manuals]
+\ProvidesPackage{blanket-fonts}[2026/12/11 v1.1 Fonts for the solutions manuals]
 
 \RequirePackage{newpxtext}
 \RequirePackage{newpxmath}
@@ -31,5 +31,22 @@
   \RenewDocumentCommand{\bar}{m}{\blanket@bar@plain{#1}}%
   \RenewDocumentCommand{\widebar}{m}{\blanket@bar@plain{#1}}%
 }
+
+% \ubar, the counterpart of \widebar: the box less its italic correction,
+% shifted left by half of it, \blanket@ubarraise closer than \underline.
+\newdimen\blanket@ubarraise
+\blanket@ubarraise=0.6pt
+\newcommand{\blanket@ubar}[2]{%
+  \setbox\z@\hbox{$\m@th#1{#2}_{}$}%
+  \setbox\tw@\hbox{$\m@th#1{#2}{}_{}$}%
+  \dimen@\dimexpr(\wd\tw@-\wd\z@)/2\relax % half the italic correction
+  \setbox\@tempboxa\hbox{$\m@th#1#2$}%
+  \dp\@tempboxa\dimexpr\dp\@tempboxa-\blanket@ubarraise\relax
+  \ifdim\dp\@tempboxa<\z@ \dp\@tempboxa\z@\fi
+  \kern-\dimen@
+  \underline{\hbox to \dimexpr\wd\@tempboxa-2\dimen@\relax{\kern\dimen@\box\@tempboxa\hss}}%
+  \kern3\dimen@
+}
+\NewDocumentCommand{\ubar}{m}{{\mathpalette\blanket@ubar{#1}}}
 
 \endinput
