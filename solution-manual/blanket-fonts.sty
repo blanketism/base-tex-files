@@ -16,12 +16,7 @@
 \def\blanket@fm@upper#1{\blanket@fm@nolist{#1#1}\blanket@fm@nolist{#1#1#1}\blanket@fm@nolist{#1F}}
 \@tfor\blanket@fm@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{\expandafter\blanket@fm@upper\blanket@fm@L}
 \@tfor\blanket@fm@L:=abcdefghijklmnopqrstuvwxyz\do{\blanket@fm@nolist{\blanket@fm@L F}}
-\freemathblacklist\FFr
-\freemathblacklist\xi \freemathblacklist\Xi
-\freemathblacklist\ip \freemathblacklist\id
-\freemathblacklist\gg \freemathblacklist\ll
-\freemathblacklist\sp \freemathblacklist\sb % superscript and subscript
-\freemathblacklist\lq \freemathblacklist\rq % quote characters
+\@for\blanket@fm@L:=FFr,xi,Xi,ip,id,gg,ll,sp,sb,lq,rq\do{\blanket@fm@nolist\blanket@fm@L}
 
 % \widebar breaks under freemath (letters have math code "8000), so run it
 % with freemath off and turn it back on for the argument.

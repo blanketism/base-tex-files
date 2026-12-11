@@ -12,7 +12,7 @@
 \newcounter{exercount}[subsection]
 \newcommand{\exercountautorefname}{Exercise}
 \renewcommand{\subsectionautorefname}{Section}
-\renewcommand{\theexercount}{\thesubsection.\arabic{exercount}} % themes may change this
+\renewcommand{\theexercount}{\thesubsection.\arabic{exercount}}
 
 % Box Styles
 
@@ -31,7 +31,7 @@
   colback=exback,
   coltitle=extitle,
   coltext=bodytext,
-  fonttitle=\bfseries
+  fonttitle=\bfseries,
 }}
 
 \tcbset{blanket@specialexercise/.style={
@@ -41,6 +41,7 @@
 }}
 
 \tcbset{blanket@thisexercise/.style={}}
+\newcommand{\blanket@thisexercise}[1]{\tcbset{blanket@thisexercise/.append style={#1}}}
 
 % Exercise Environment
 
@@ -59,11 +60,11 @@
 \NewDocumentEnvironment{exercise}{s t! t* O{} m +b}{%
   \csgdef{blanket@apex@#5}{#6}%
   \csxdef{blanket@apex@ctr@#5}{\blanket@counters}%
-  \IfBooleanT{#2}{\tcbset{blanket@thisexercise/.append style={blanket@specialexercise}}}%
+  \IfBooleanT{#2}{\blanket@thisexercise{blanket@specialexercise}}%
   \blanket@ifstarred{#1}{#3}{#5}{% in the sign after the number, so \nameref gets the bare title
     \ifblank{#4}%
-      {\tcbset{blanket@thisexercise/.append style={terminator sign={\blanket@dagger{\blanket@apexlink{#5}}}}}}%
-      {\tcbset{blanket@thisexercise/.append style={separator sign={\blanket@dagger{\blanket@apexlink{#5}}:}}}}%
+      {\blanket@thisexercise{terminator sign={\blanket@dagger{\blanket@apexlink{#5}}}}}%
+      {\blanket@thisexercise{separator sign={\blanket@dagger{\blanket@apexlink{#5}}:}}}%
   }%
   \begin{exer}[blanket@thisexercise]{#4}{#5}#6\end{exer}%
 }{}

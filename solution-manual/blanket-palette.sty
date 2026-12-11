@@ -13,11 +13,11 @@
 
 % Seed Colors
 
-\providecommand\blanket@palette{}
+\providecommand{\blanket@palette}{}
 \ifdefempty\blanket@palette{\def\blanket@palette{orchid}}{}
-\newcommand\blanket@paletteoverrides{}
+\newcommand{\blanket@paletteoverrides}{}
 % Role changes a palette makes after the derivation.
-\newcommand\blanketpaletteoverrides[1]{\appto\blanket@paletteoverrides{#1}}
+\newcommand{\blanketpaletteoverrides}[1]{\appto\blanket@paletteoverrides{#1}}
 
 \IfFileExists{blanket-palette-\blanket@palette.sty}{}{%
   \PackageError{blanket-palette}{Unknown palette `\blanket@palette'}%
@@ -28,7 +28,7 @@
 
 % Roles
 
-\newcommand\blanket@deriveroles{%
+\newcommand{\blanket@deriveroles}{%
   % Setup
   \colorlet{pagecolor}{maincolor!7!paper}%
   \colorlet{bodytext}{ink}%
@@ -76,7 +76,7 @@
 \hypersetup{
   colorlinks=true,
   linkcolor=linkcolor,
-  urlcolor=linkcolor
+  urlcolor=linkcolor,
 }
 
 \endinput

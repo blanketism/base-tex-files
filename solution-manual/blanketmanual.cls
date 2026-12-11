@@ -15,7 +15,7 @@
 
 \ifdefined\blanket@theme\else
   \ClassError{blanketmanual}{No theme specified}%
-    {Use the 'axler' or 'dummit' class option.\MessageBreak
+    {Use the `axler' or `dummit' class option.\MessageBreak
     Continuing with the axler theme.}%
   \def\blanket@theme{axlerstyle}%
 \fi
