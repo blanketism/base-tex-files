@@ -24,7 +24,7 @@
 
 \LoadClass[9pt, twoside]{extarticle}
 \linespread{1.15}
-\lineskiplimit=-12pt
+\lineskiplimit=-4pt
 \RequirePackage{blanket-layout}
 \RequirePackage{blanket-base}
 \RequirePackage{blanket-fonts} % before blanket-math, whose macros use its font commands
