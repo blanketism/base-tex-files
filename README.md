@@ -53,7 +53,7 @@ Each palette is a file in `solution-manual/palettes/` that sets five seed colors
 
 ### Manuals Without Exercise Statements
 
-For books whose exercise statements can't be reprinted, the theme loads `blanket-noexercise`. Solutions are then headed by the book's number, `\begin{sol}{N.M.K}`, appendix entries use `altsol`, and the statement environments (`exercise`, `\appendixex`) and `altproof` give an error. The D&F and Folland themes do this.
+For books whose exercise statements can't be reprinted, the theme loads `blanket-noexercise`. Solutions are then headed by the book's number, `\begin{sol}{N.M.K}` (`{N.K}` in Folland, whose exercises are numbered through each chapter), appendix entries use `altsol`, and the statement environments (`exercise`, `\appendixex`) and `altproof` give an error. The D&F and Folland themes do this.
 
 ### A Note on freemath
 
