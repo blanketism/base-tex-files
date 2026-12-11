@@ -7,6 +7,7 @@
 \DeclareKeys[blanketmanual]{
   axler .code = \def\blanket@theme{axlerstyle},
   dummit .code = \def\blanket@theme{dummitstyle},
+  folland .code = \def\blanket@theme{follandstyle},
   nomacros .code = \blanket@nomacrostrue,
   palette .store = \blanket@palette, % read by blanket-palette
   unknown .code = \PassOptionsToClass{\CurrentOption}{extarticle},
@@ -15,7 +16,7 @@
 
 \ifdefined\blanket@theme\else
   \ClassError{blanketmanual}{No theme specified}%
-    {Use the `axler' or `dummit' class option.\MessageBreak
+    {Use the `axler', `dummit' or `folland' class option.\MessageBreak
     Continuing with the axler theme.}%
   \def\blanket@theme{axlerstyle}%
 \fi

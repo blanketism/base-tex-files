@@ -1,6 +1,6 @@
 name: Test-compile the manuals
 
-# The manuals build against the latest base-tex-files, so compile both
+# The manuals build against the latest base-tex-files, so compile each
 # against this commit to catch breakage early. Deploys nothing.
 
 on:
@@ -23,6 +23,8 @@ jobs:
             root: axler-ladr-exercises
           - repo: Dummit-Foote-Solutions
             root: dummit-foote-aa-exercises
+          - repo: Folland-Solutions
+            root: folland-ramtta-solutions
     steps:
       - name: Checkout ${{ matrix.repo }}
         uses: actions/checkout@v5

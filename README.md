@@ -4,6 +4,7 @@ The LaTeX class, packages and macros behind my solutions manuals:
 
 - [Axler, *Linear Algebra Done Right*](https://github.com/blanketism/Axler-Solutions)
 - [Dummit & Foote, *Abstract Algebra*](https://github.com/blanketism/Dummit-Foote-Solutions)
+- [Folland, *Real Analysis: Modern Techniques and Their Applications*](https://github.com/blanketism/Folland-Solutions)
 
 Upon request, I have made the repository public so that contributors to the manuals can build them locally, or any individuals interested in the design of the LaTeX setup can explore and use it. I have tried my best to make the setup as clear and modular as possible, so that it can be easily understood and adapted by others.
 
@@ -11,7 +12,7 @@ Upon request, I have made the repository public so that contributors to the manu
 
 | Folder | Contents |
 | --- | --- |
-| `.github/workflows/` | `test-manuals.yml` compiles both manuals against every push to the default branch, every pull request and every manual run. This deploys nothing and ensures the setup works correctly with the latest changes. |
+| `.github/workflows/` | `test-manuals.yml` compiles every manual against every push to the default branch, every pull request and every manual run. This deploys nothing and ensures the setup works correctly with the latest changes. |
 | `shared/` | Page layout, core packages and fixes, and the math macros (`math-commands/`) |
 | `solution-manual/` | `blanketmanual.cls` and the packages it loads: exercise and solution boxes, the alternate-solutions appendix, lemmas, fonts, colors, and one theme per book in `themes/`. |
 | `external/` | Code I didn't write (see [Credits](#credits)) |
@@ -21,7 +22,7 @@ Upon request, I have made the repository public so that contributors to the manu
 A manual starts with the book as a class option:
 
 ```latex
-\documentclass[book-name]{blanketmanual}   % where book-name is axler, dummit, or future supported books
+\documentclass[book-name]{blanketmanual}   % where book-name is axler, dummit, folland, or future supported books
 \freemathon
 ```
 To use the environments provided by `blanketmanual` without using my macros, adding the `nomacros` class option will skip loading the math macros from `shared/math-commands/`. However, themes still define their book's own notation (Axler's bold `\RR`, `\FF`, ..., D&F's `\cyc`).
@@ -32,7 +33,7 @@ TeX has to find these files. Either clone this repo into a folder that's on your
 TEXINPUTS=.:./mytexmf//:
 ```
 
-That's what each manual's GitHub Actions workflow does. It checks out the default branch without pinning a commit, so a change here shows up in the next build of both manuals.
+That's what each manual's GitHub Actions workflow does. It checks out the default branch without pinning a commit, so a change here shows up in the next build of every manual.
 
 ### Palettes
 
@@ -52,7 +53,7 @@ Each palette is a file in `solution-manual/palettes/` that sets five seed colors
 
 ### Manuals Without Exercise Statements
 
-For books whose exercise statements can't be reprinted, the theme loads `blanket-noexercise`. Solutions are then headed by the book's number, `\begin{sol}{N.M.K}`, appendix entries use `altsol`, and the statement environments (`exercise`, `\appendixex`) and `altproof` give an error. The D&F theme does this.
+For books whose exercise statements can't be reprinted, the theme loads `blanket-noexercise`. Solutions are then headed by the book's number, `\begin{sol}{N.M.K}`, appendix entries use `altsol`, and the statement environments (`exercise`, `\appendixex`) and `altproof` give an error. The D&F and Folland themes do this.
 
 ### A Note on freemath
 
