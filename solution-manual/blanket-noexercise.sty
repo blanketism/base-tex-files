@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-noexercise}[2026/12/09 v1.0 Solutions without exercise statements]
+\ProvidesPackage{blanket-noexercise}[2026/12/11 v1.1 Solutions without exercise statements]
 
 % For books whose exercise statements cannot be reprinted; loaded by the
 % theme. Replaces the statement-based environments.
@@ -37,6 +37,7 @@
 \NewDocumentEnvironment{altsol}{o m}{%
   \ifcsdef{blanket@apex@used@#2}{}{%
     \csgdef{blanket@apex@used@#2}{}%
+    \blanket@checkcopied{#2}{blanket-noexercise}{Solution `#2' has an altsol}%
     \phantomsection\label{apex:#2}%
   }%
   \blanket@nx@begin{altsolhead}%

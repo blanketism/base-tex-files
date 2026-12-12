@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-appendix}[2026/12/05 v1.0 Appendix copies of exercises]
+\ProvidesPackage{blanket-appendix}[2026/12/11 v1.1 Appendix copies of exercises]
 
 \RequirePackage{blanket-exercises}
 \RequirePackage{etoolbox}
@@ -50,12 +50,20 @@
         skipping this second copy}%
     }{%
       \csgdef{blanket@apex@used@#1}{}%
+      \blanket@checkcopied{#1}{blanket-appendix}{Exercise `#1' is in the appendix}%
       \begin{apex}{#1}\end{apex}%
     }%
   }{%
     \PackageWarning{blanket-appendix}{%
       No exercise `#1' before this point.\MessageBreak
       \string\appendixex\space must come after the exercise}%
+  }%
+}
+
+% \blanket@checkcopied{key}{package}{message}: warn if key isn't starred.
+\newcommand{\blanket@checkcopied}[3]{%
+  \ifinlist{#1}{\blanket@starredlist}{}{%
+    \PackageWarning{#2}{#3 but is not starred}%
   }%
 }
 
