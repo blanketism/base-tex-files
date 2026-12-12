@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-noexercise}[2026/12/11 v1.1 Solutions without exercise statements]
+\ProvidesPackage{blanket-noexercise}[2026/12/12 v1.2 Solutions without exercise statements]
 
 % For books whose exercise statements cannot be reprinted; loaded by the
 % theme. Replaces the statement-based environments.
@@ -24,8 +24,37 @@
   \blanket@solfixline\@afterindentfalse\@afterheading
 }
 
+% Local Statements
+%
+% A local build may show the statements the published manual leaves out.
+% If the manual has local/statements.tex (kept out of git; tools/statements.py
+% writes it), each \blanketstatement{N.M.K}{text} there stores a statement,
+% sol prints it in an exercise box above the proof, and the footer marks the
+% build. Without the file nothing changes. Read after every \AtBeginDocument,
+% so freemath's catcodes match the solutions'.
+\def\blanket@nx@statements{local/statements.tex}
+\newcommand{\blanketstatement}[2]{\csgdef{blanket@stmt@#1}{#2}}
+\AddToHook{begindocument/end}{%
+  \IfFileExists{\blanket@nx@statements}{%
+    \input{\blanket@nx@statements}%
+    \fancyfoot[L]{\footnotesize\textcolor{specialcolor}{Local build: contains the book's statements}}%
+  }{}%
+}
+\newtcolorbox{blanket@nx@statementbox}[1]{blanket@exercise, #1}
+% #1 the ! flag, #2 the exercise number.
+\newcommand{\blanket@nx@statement}[2]{%
+  \ifcsdef{blanket@stmt@#2}{%
+    \IfBooleanTF{#1}%
+      {\begin{blanket@nx@statementbox}{blanket@specialexercise}}%
+      {\begin{blanket@nx@statementbox}{}}%
+    \csuse{blanket@stmt@#2}%
+    \end{blanket@nx@statementbox}%
+  }{}%
+}
+
 \RenewDocumentEnvironment{sol}{s t! t* o m}{%
   \phantomsection\def\@currentlabel{#5}\label{ex:#5}%
+  \blanket@nx@statement{#2}{#5}%
   \let\blanket@nx@marks\@empty
   \blanket@ifstarred{#1}{#3}{#5}{%
     \def\blanket@nx@marks{\blanket@dagger{\blanket@apexlink{#5}}}%
