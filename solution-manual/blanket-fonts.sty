@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-fonts}[2026/12/11 v1.1 Fonts for the solutions manuals]
+\ProvidesPackage{blanket-fonts}[2026/12/14 v1.2 Fonts for the solutions manuals]
 
 \RequirePackage{newpxtext}
 \RequirePackage{newpxmath}
@@ -8,15 +8,6 @@
 \RequirePackage{freemath}
 
 \AtBeginDocument{\fontdimen2\font=0.25em}
-
-% freemath turns a run of 2+ letters in math into the command of that name.
-% Runs that are also products of variables (TT\inv, QQ^\ast, c + id, w + xi,
-% gg\inv, ...) are kept as letters; the commands still work with a backslash.
-\def\blanket@fm@nolist#1{\expandafter\freemathblacklist\csname#1\endcsname}
-\def\blanket@fm@upper#1{\blanket@fm@nolist{#1#1}\blanket@fm@nolist{#1#1#1}\blanket@fm@nolist{#1F}}
-\@tfor\blanket@fm@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{\expandafter\blanket@fm@upper\blanket@fm@L}
-\@tfor\blanket@fm@L:=abcdefghijklmnopqrstuvwxyz\do{\blanket@fm@nolist{\blanket@fm@L F}}
-\@for\blanket@fm@L:=FFr,xi,Xi,ip,id,gg,ll,sp,sb,lq,rq\do{\blanket@fm@nolist\blanket@fm@L}
 
 % \widebar breaks under freemath (letters have math code "8000), so run it
 % with freemath off and turn it back on for the argument.

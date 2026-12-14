@@ -61,7 +61,7 @@ For books whose exercise statements can't be reprinted, the theme loads `blanket
 
 ### A Note on freemath
 
-`blanket-fonts.sty` loads [freemath](#credits). After `\freemathon`, any run of two or more letters in math mode becomes the command of that name, if one exists: `fr ab` is `\fr ab`, `x inv` is `x\inv`, `abs{x}` is `\abs{x}`. Runs that would collide with products of variables (`TT`, `QQ`, `xi`, `gg`, `id`, `ip`, and the fraktur shortcuts like `DF`) are blacklisted, so they stay as letters. The macros still work with a backslash.
+`blanket-fonts.sty` loads [freemath](#credits). After `\freemathon`, any run of two or more letters in math mode becomes the command of that name, if one exists: `fr ab` is `\fr ab`, `x inv` is `x\inv`, `abs{x}` is `\abs{x}`. There is no blacklist for products of variables, so `TT` is $\mathbb{T}$ and `xi` is $\xi$: write products with a space (`T T`, `x i`).
 
 `\widebar` (and `\bar`, which is redefined to it) and `\ubar` are fitted to italic letters and work with freemath on: `widebar{\mu}` and `ubar{\mu}`.
 
