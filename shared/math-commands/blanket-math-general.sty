@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{blanket-math-general}[2026/12/05 v1.0 General math macros]
+\ProvidesPackage{blanket-math-general}[2026/12/14 v1.1 General math macros]
 
 % Phi Swap: \phi gives the curly form, \varphi the straight one
 
@@ -40,10 +40,12 @@
 % Delimiters
 
 \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\br}{\lbrack}{\rbrack}
 \DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
 \DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
 \DeclarePairedDelimiter{\ip}{\langle}{\rangle}
 \DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\pa}{\lparen}{\rparen}
 \DeclarePairedDelimiterX{\set}[1]{\lbrace}{\rbrace}{\def\setmid{\;\delimsize\vert\;}#1}
 
 \endinput
