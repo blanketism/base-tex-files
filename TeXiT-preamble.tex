@@ -1,0 +1,523 @@
+\makeatletter
+\RequirePackage{graphicx}
+\RequirePackage{mathtools}
+\RequirePackage{amssymb}
+\RequirePackage{newpxtext}
+\RequirePackage{newpxmath}
+
+% Freemath .sty inline code
+
+\protected\def\freemathon{%
+	\AtBeginDocument{\@freemathon}%
+}
+\AtBeginDocument{\let\freemathon=\@freemathon}
+
+\protected\def\@freemathon{%
+	\catcode`\^=\active \catcode`\_=\active
+	\lccode`~=`\^\lowercase{\let~\freemath@sp}%
+	\lccode`~=`\_\lowercase{\let~\freemath@sb}%
+	\let\left\freemath@left \let\right\freemath@right \let\radical\freemath@radical
+	\freemath@activate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
+}
+\ifdefined\directlua
+\def\freemath@activate#1{%
+	\ifx\@nnil#1\else
+		\ifnum\mathcode`#1="1000000 \else
+			\expandafter\Umathcharnumdef\csname freemath@char@#1\endcsname \mathcode`#1
+			\mathcode`#1="8000
+			\begingroup \lccode`~=`#1\lowercase{\endgroup \def~}%
+				{\freemath@collect\relax\freemath@literal\@iden#1}%
+		\fi
+		\expandafter\freemath@activate
+	\fi
+}
+\else
+\def\freemath@activate#1{%
+	\ifx\@nnil#1\else
+		\ifnum\mathcode`#1="8000 \else
+			\expandafter\mathchardef\csname freemath@char@#1\endcsname \mathcode`#1
+			\mathcode`#1="8000
+			\begingroup \lccode`~=`#1\lowercase{\endgroup \def~}%
+				{\freemath@collect\relax\freemath@literal\@iden#1}%
+		\fi
+		\expandafter\freemath@activate
+	\fi
+}
+\fi
+
+\protected\def\freemathoff{%
+	\AtBeginDocument{\@freemathoff}%
+}
+\AtBeginDocument{\let\freemathoff=\@freemathoff}
+
+\protected\def\@freemathoff{
+	\catcode`\^=7 \catcode`\_=8
+	\let\left\freemath@savedleft \let\right\freemath@savedright \let\radical\freemath@savedradical
+	\freemath@deactivate abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\@nnil
+}
+\ifdefined\directlua
+\def\freemath@deactivate#1{%
+	\ifx\@nnil#1\else
+		\ifcsname freemath@char@#1\endcsname
+			\Umathcodenum`#1=\csname freemath@char@#1\endcsname
+		\fi
+		\expandafter\freemath@deactivate
+	\fi
+}
+\else
+\def\freemath@deactivate#1{%
+	\ifx\@nnil#1\else
+		\ifcsname freemath@char@#1\endcsname
+			\mathcode`#1=\csname freemath@char@#1\endcsname
+		\fi
+		\expandafter\freemath@deactivate
+	\fi
+}
+\fi
+
+
+
+\protected\def\freemathblacklist#1{%
+	\begingroup
+		\escapechar=\m@ne
+	\edef\next{\endgroup
+		\let\csname freemath@blacklist@\string#1\endcsname \relax
+	}\next
+}
+
+\protected\def\freemathwhitelist#1{%
+	\begingroup
+		\escapechar=\m@ne
+	\edef\next{\endgroup
+		\let\csname freemath@blacklist@\string#1\endcsname \noexpand\@undefined
+	}\next
+}
+
+\freemathblacklist\aa
+\freemathblacklist\AA
+\freemathblacklist\ae
+\freemathblacklist\AE
+\freemathblacklist\dh
+\freemathblacklist\DH
+\freemathblacklist\dj
+\freemathblacklist\DJ
+\freemathblacklist\ij
+\freemathblacklist\IJ
+\freemathblacklist\ng
+\freemathblacklist\NG
+\freemathblacklist\oe
+\freemathblacklist\OE
+\freemathblacklist\ss
+\freemathblacklist\SS
+\freemathblacklist\th
+\freemathblacklist\TH
+
+\freemathblacklist\rm
+\freemathblacklist\it
+\freemathblacklist\em
+\freemathblacklist\sl
+\freemathblacklist\bf
+\freemathblacklist\sc
+\freemathblacklist\sf
+\freemathblacklist\tt
+
+\freemathblacklist\ht
+\freemathblacklist\dp
+\freemathblacklist\wd
+\freemathblacklist\cr
+
+\freemathblacklist\if
+\freemathblacklist\fi
+\freemathblacklist\or
+\freemathblacklist\do
+
+
+
+\newtoks\freemath@doempty
+\newtoks\freemath@doletters
+\newtoks\freemath@docs
+\newtoks\freemath@word
+\protected\def\freemath@collect#1#2#3#4{%
+	\begingroup \ifnum\iffalse{\fi`}=\z@\fi
+	\freemath@doempty={#1}%
+	\freemath@doletters={#2}%
+	\freemath@docs={#3}%
+	\freemath@word={#4}%
+	\futurelet\next\freemath@collectA
+}
+\def\freemath@collectA{%
+	\ifcat A\noexpand\next
+		\expandafter\freemath@collectB
+	\else
+		\expandafter\freemath@collectC
+	\fi
+}
+\def\freemath@collectB#1{%
+	\freemath@word=\expandafter{\the\freemath@word #1}%
+	\futurelet\next\freemath@collectA
+}
+\def\freemath@collectC{%
+	\edef\next{%
+		\endgroup
+		\if\relax\detokenize\expandafter{\the\freemath@word}\relax
+			\the\freemath@doempty
+		\else
+			\ifcsname \the\freemath@word \endcsname
+				% Do not form control sequence for single letters
+				\if\relax\detokenize\expanded{{\expandafter\@gobble \the\freemath@word}}\relax
+					\the\freemath@doletters
+						{\the\freemath@word}%
+				\else
+					\ifcsname freemath@blacklist@\the\freemath@word \endcsname
+						\the\freemath@doletters
+							{\the\freemath@word}%
+					\else
+						\the\freemath@docs
+							\expandafter\noexpand \csname \the\freemath@word \endcsname
+					\fi
+				\fi
+			\else
+				\the\freemath@doletters
+					{\the\freemath@word}%
+			\fi
+		\fi
+	}\ifnum`{=\z@}\fi \next
+}
+
+\protected\def\freemath@literal#1{\freemath@literalA#1\@nnil}
+\def\freemath@literalA#1{%
+	\ifx\@nnil#1\else
+		\csname freemath@char@#1\endcsname
+		\expandafter\freemath@literalA
+	\fi
+}
+
+
+
+\protected\def\freemath@sp{%
+	\ifincsname \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+		^%
+		{\relax\ifmmode \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+			{\freemath@collect^\freemath@spletters\freemath@spcs{}}^}%
+}
+\long\def\freemath@spletters#1{%
+	^{\expandafter\freemath@literal\expandafter{\@car#1\@nil}}%
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
+}
+\long\def\freemath@spcs#1{^{#1}}
+
+\protected\def\freemath@sb{%
+	\ifincsname \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+		_%
+		{\relax\ifmmode \expandafter\@firstoftwo \else \expandafter\@secondoftwo \fi
+			{\freemath@collect_\freemath@sbletters\freemath@sbcs{}}_}%
+}
+\long\def\freemath@sbletters#1{%
+	_{\expandafter\freemath@literal\expandafter{\@car#1\@nil}}%
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
+}
+\long\def\freemath@sbcs#1{_{#1}}
+
+\ifdefined\freemath@savedleft \else \let\freemath@savedleft=\left \fi
+\protected\def\freemath@left{\expandafter\freemath@leftA \romannumeral-`\^^@}
+\def\freemath@leftA{\freemath@collect\freemath@savedleft\freemath@leftB\freemath@savedleft{}}
+\long\def\freemath@leftB#1{%
+	\expandafter\freemath@savedleft \@car#1\@nil
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
+}
+
+\ifdefined\freemath@savedright \else \let\freemath@savedright=\right \fi
+\protected\def\freemath@right{\expandafter\freemath@rightA \romannumeral-`\^^@}
+\def\freemath@rightA{\freemath@collect\freemath@savedright\freemath@rightB\freemath@savedright{}}
+\long\def\freemath@rightB#1{%
+	\expandafter\freemath@savedright \@car#1\@nil
+	\expandafter\freemath@literal\expandafter{\@cdr#1\@nil}%
+}
+
+\ifdefined\freemath@savedradical \else \let\freemath@savedradical=\radical \fi
+\newcount\freemath@radical@c
+\protected\def\freemath@radical{\afterassignment\freemath@radicalA \freemath@radical@c=}
+\def\freemath@radicalA{\futurelet\next\freemath@radicalB}
+\def\freemath@radicalB{%
+	\ifx\relax\next
+		\expandafter\expandafter\expandafter\freemath@radicalC\expandafter\@gobble
+	\else
+		\expandafter\freemath@radicalC
+	\fi
+}
+\long\def\freemath@radicalC#1{\freemath@savedradical\freemath@radical@c{#1}}
+
+\AtBeginDocument{%
+	\@ifpackageloaded{unicode-math}%
+		{}{\g@addto@macro\operator@font\freemathoff}%
+}
+
+% --- end freemath ---
+
+% Widebar Implementation
+
+% --- How far to pull the bar down (keep under ~1pt) ---
+\newdimen\widebarlower
+\widebarlower=0.6pt
+\newbox\widebar@box
+\newcommand*\widebar@shave[1]{%
+  \setbox\widebar@box\hbox{$\m@th\macc@style#1$}%
+  \ht\widebar@box\dimexpr\ht\widebar@box-\widebarlower\relax
+  \ifdim\ht\widebar@box<\z@ \ht\widebar@box\z@\fi
+  \box\widebar@box}
+
+\let\save@mathaccent\mathaccent
+\newcommand*\if@single[3]{%
+  \setbox0\hbox{${\mathaccent"0362{#1}}^H$}%
+  \setbox2\hbox{${\mathaccent"0362{\kern0pt#1}}^H$}%
+  \ifdim\ht0=\ht2 #3\else #2\fi
+  }
+%The bar will be moved to the right by a half of \macc@kerna, which is computed by amsmath:
+\newcommand*\rel@kern[1]{\kern#1\dimexpr\macc@kerna}
+%If there's a superscript following the bar, then no negative kern may follow the bar;
+%an additional {} makes sure that the superscript is high enough in this case:
+\newcommand*\widebar[1]{\@ifnextchar^{{\wide@bar{#1}{0}}}{\wide@bar{#1}{1}}}
+%Use a separate algorithm for single symbols:
+\newcommand*\wide@bar[2]{\if@single{#1}{\wide@bar@{#1}{#2}{1}}{\wide@bar@{#1}{#2}{2}}}
+\newcommand*\wide@bar@[3]{%
+  \begingroup
+  \def\mathaccent##1##2{%
+%Enable nesting of accents:
+    \let\mathaccent\save@mathaccent
+%If there's more than a single symbol, use the first character instead (see below):
+    \if#32 \let\macc@nucleus\first@char \fi
+%Determine the italic correction:
+    \setbox\z@\hbox{$\macc@style{\macc@nucleus}_{}$}%
+    \setbox\tw@\hbox{$\macc@style{\macc@nucleus}{}_{}$}%
+    \dimen@\wd\tw@
+    \advance\dimen@-\wd\z@
+%Now \dimen@ is the italic correction of the symbol.
+    \divide\dimen@ 3
+    \@tempdima\wd\tw@
+    \advance\@tempdima-\scriptspace
+%Now \@tempdima is the width of the symbol.
+    \divide\@tempdima 10
+    \advance\dimen@-\@tempdima
+%Now \dimen@ = (italic correction / 3) - (Breite / 10)
+    \ifdim\dimen@>\z@ \dimen@0pt\fi
+%The bar will be shortened in the case \dimen@<0 !
+    \rel@kern{0.6}\kern-\dimen@
+    \if#31
+      \overline{\rel@kern{-0.6}\kern\dimen@\widebar@shave{\macc@nucleus}\rel@kern{0.4}\kern\dimen@}%
+      \advance\dimen@0.4\dimexpr\macc@kerna
+%Place the combined final kern (-\dimen@) if it is >0 or if a superscript follows:
+      \let\final@kern#2%
+      \ifdim\dimen@<\z@ \let\final@kern1\fi
+      \if\final@kern1 \kern-\dimen@\fi
+    \else
+      \overline{\rel@kern{-0.6}\kern\dimen@\widebar@shave{#1}}%
+    \fi
+  }%
+  \macc@depth\@ne
+  \let\math@bgroup\@empty \let\math@egroup\macc@set@skewchar
+  \mathsurround\z@ \frozen@everymath{\mathgroup\macc@group\relax}%
+  \macc@set@skewchar\relax
+  \let\mathaccentV\macc@nested@a
+%The following initialises \macc@kerna and calls \mathaccent:
+  \if#31
+    \macc@nested@a\relax111{#1}%
+  \else
+%If the argument consists of more than one symbol, and if the first token is
+%a letter, use that letter for the computations:
+    \def\gobble@till@marker##1\endmarker{}%
+    \futurelet\first@char\gobble@till@marker#1\endmarker
+    \ifcat\noexpand\first@char A\else
+      \def\first@char{}%
+    \fi
+    \macc@nested@a\relax111{\first@char}%
+  \fi
+  \endgroup
+}
+
+% Fixing Font Superscripts
+
+\newcommand*\my@supfactor{0.80}% < 1 lowers superscripts
+\def\mylower@sups#1{%
+    \expandafter\ifx\csname supsdone@\fontname#1\endcsname\relax
+        \global\expandafter\let\csname supsdone@\fontname#1\endcsname\@empty
+        \fontdimen13#1=\my@supfactor\fontdimen13#1%
+        \fontdimen14#1=\my@supfactor\fontdimen14#1%
+        \fontdimen15#1=\my@supfactor\fontdimen15#1%
+    \fi}
+\def\my@lower@all@sups{%
+    \mylower@sups{\textfont2}\mylower@sups{\scriptfont2}\mylower@sups{\scriptscriptfont2}}
+\every@math@size\expandafter{\the\every@math@size\my@lower@all@sups}
+\AtBeginDocument{\check@mathfonts\my@lower@all@sups}
+
+\newdimen\accentlower \accentlower=1pt
+\newcommand*\acc@lowerfont[1]{%
+    \ifcsname acc@done@\fontname#1\endcsname\else
+        \expandafter\gdef\csname acc@done@\fontname#1\endcsname{}%
+        \fontdimen5#1=\dimexpr\fontdimen5#1+\accentlower\relax
+    \fi}
+\newcommand*\acc@lowerall{%
+    \acc@lowerfont{\textfont3}%
+    \acc@lowerfont{\scriptfont3}%
+    \acc@lowerfont{\scriptscriptfont3}}
+\everymath\expandafter{\the\everymath\acc@lowerall}
+\everydisplay\expandafter{\the\everydisplay\acc@lowerall}
+
+% --- \widetilde on a single lowercase letter becomes \tilde ---
+\newif\ifacc@lower
+\newcommand*\acc@checklower[1]{%
+    \acc@lowerfalse
+    \if\relax\detokenize{#1}\relax\else                       % not empty
+        \if\relax\detokenize\expandafter{\@gobble#1}\relax      % exactly one token
+        \ifcat a\noexpand#1%                                  % a letter...
+            \ifnum\lccode`#1=`#1 \acc@lowertrue\fi              % ...that is lowercase
+        \else
+            \ifcat 0\noexpand#1%                                % an "other" char...
+            \ifnum`#1>`/ \ifnum`#1<`: \acc@lowertrue\fi\fi    % ...that is 0-9
+            \fi
+        \fi
+        \fi
+    \fi}
+
+\AtBeginDocument{%
+    \let\orig@widetilde\widetilde
+    \renewcommand*\widetilde[1]{\acc@checklower{#1}%
+        \ifacc@lower\tilde{#1}\else\orig@widetilde{#1}\fi}%
+    \let\orig@widehat\widehat
+    \renewcommand*\widehat[1]{\acc@checklower{#1}%
+        \ifacc@lower\hat{#1}\else\orig@widehat{#1}\fi}%
+}
+
+% Semidirect Product Fix
+
+\newcommand{\sdp}{\mathbin{\mathpalette\sdp@\relax}}
+\newcommand{\sdp@}[2]{
+    \vcenter{\hbox{\scalebox{1}[1.3]{$\m@th#1\rtimes$}}}
+}
+
+\AtBeginDocument{\renewcommand{\bar}[1]{{\freemathoff\widebar{\freemathon#1}\hspace{0.5pt}{}}}}
+
+% Underbar (counterpart of \widebar)
+
+\newdimen\blanket@ubarraise
+\blanket@ubarraise=0.6pt
+\newcommand{\blanket@ubar}[2]{%
+  \setbox\z@\hbox{$\m@th#1{#2}_{}$}%
+  \setbox\tw@\hbox{$\m@th#1{#2}{}_{}$}%
+  \dimen@\dimexpr(\wd\tw@-\wd\z@)/2\relax
+  \setbox\@tempboxa\hbox{$\m@th#1#2$}%
+  \dp\@tempboxa\dimexpr\dp\@tempboxa-\blanket@ubarraise\relax
+  \ifdim\dp\@tempboxa<\z@ \dp\@tempboxa\z@\fi
+  \kern-\dimen@
+  \underline{\hbox to \dimexpr\wd\@tempboxa-2\dimen@\relax{\kern\dimen@\box\@tempboxa\hss}}%
+  \kern3\dimen@
+}
+\NewDocumentCommand{\ubar}{m}{{\mathpalette\blanket@ubar{#1}}}
+
+% General Macros
+
+\newcommand{\mb}[1]{\mathbf{#1}}
+\newcommand{\rightimp}{{\noindent\fbox{$\Rightarrow$}}~}
+\newcommand{\rightset}{{\noindent\fbox{$\subseteq$}}~}
+\newcommand{\leftimp}{{\noindent\fbox{$\Leftarrow$}}~}
+\newcommand{\leftset}{{\noindent\fbox{$\supseteq$}}~}
+\newcommand{\leftineq}{{\noindent\fbox{$\geq$}}~}
+\newcommand{\rightineq}{{\noindent\fbox{$\leq$}}~}
+\newcommand{\inv}{^{-1}}
+\newcommand{\zp}{\ZZ^+}
+\newcommand{\dd}{\,\mathrm{d}}
+\let\nullset\varnothing
+\renewcommand{\pmod}[1]{\mkern4mu(\operatorname{mod}\mkern3mu#1)}
+\let\ep\varepsilon
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\NewDocumentCommand{\smallmat}{m}{(\begin{smallmatrix}#1\end{smallmatrix})}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\gen}{\langle}{\rangle}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+\newcommand{\setmid}{\;\middle|\;}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclareMathOperator{\argmin}{\arg\,\min}
+\DeclareMathOperator{\argmax}{\arg\,\max}
+\DeclareMathOperator{\im}{im}
+\NewCommandCopy{\fr}{\frac}
+\newcommand{\trans}{^{\top}}
+\DeclarePairedDelimiter{\br}{\lbrack}{\rbrack}
+\DeclarePairedDelimiter{\pa}{\lparen}{\rparen}
+
+% Font Commands
+
+\let\blanket@textAA\AA \let\AA\relax
+\let\blanket@textSS\SS \let\SS\relax
+\@tfor\blanket@L:=ABCDEFGHIJKLMNOPQRSTUVWXYZ\do{%
+    \begingroup\edef\x{\endgroup
+        \noexpand\newcommand\expandafter\noexpand\csname\blanket@L\blanket@L\endcsname{\noexpand\mathbb{\blanket@L}}%
+        \noexpand\newcommand\expandafter\noexpand\csname\blanket@L\blanket@L\blanket@L\endcsname{\noexpand\mathcal{\blanket@L}}%
+    }\x}
+\let\blanket@mathAA\AA \let\blanket@mathSS\SS
+\DeclareRobustCommand\AA{\ifmmode\blanket@mathAA\else\blanket@textAA\fi}
+\DeclareRobustCommand\SS{\ifmmode\blanket@mathSS\else\blanket@textSS\fi}
+
+\@tfor\blanket@L:=ABCDEGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\do{%
+    \begingroup\edef\x{\endgroup
+        \noexpand\newcommand\expandafter\noexpand\csname\blanket@L F\endcsname{\noexpand\mathfrak{\blanket@L}}%
+    }\x}
+\newcommand{\FFr}{\mathfrak{F}}
+
+% Linear Algebra Commands
+
+\newcommand{\lin}[1]{\LLL(#1)}
+\let\ip\gen
+\DeclareMathOperator{\colrank}{column\,rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rowrank}{row\,rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\volume}{volume}
+
+% Abstract Algebra Commands
+
+\newcommand{\intmod}[1][n]{\ZZ/{#1}\ZZ}
+\newcommand{\nsub}{\trianglelefteq}
+\newcommand{\unt}{^\times}
+\newcommand{\units}[1][n]{(\ZZ/{#1}\ZZ)\unt}
+\DeclareMathOperator{\aut}{Aut}
+\DeclareMathOperator{\cha}{char}
+\DeclareMathOperator{\gl}{GL}
+\DeclareMathOperator{\hol}{Hol}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\inn}{Inn}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\orb}{Orb}
+\DeclareMathOperator{\out}{Out}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\stab}{Stab}
+\newcommand\syl{\smash[b]{\operatorname{Syl}}}
+\DeclareMathOperator{\tor}{Tor}
+\DeclareMathOperator{\ut}{UT}
+
+\ExplSyntaxOn
+\seq_new:N \l__blanket_cyc_seq
+\NewDocumentCommand{\cyc}{m}{
+  \seq_set_split:Nnn \l__blanket_cyc_seq { ~ } {#1}
+  ( \seq_use:Nn \l__blanket_cyc_seq {\ } )
+}
+\ExplSyntaxOff
+
+% Analysis Commands
+
+\NewDocumentCommand{\ball}{m m}{\BBB_{#1}(#2)}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\is}{_\ast} % inner measure
+\newcommand{\os}{^\ast} % outer measure
+
+\freemathwhitelist\AA
+\freemathwhitelist\SS
+\freemathon
+
+\makeatother
