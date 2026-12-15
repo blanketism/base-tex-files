@@ -23,20 +23,24 @@
   \RenewDocumentCommand{\widebar}{m}{\blanket@bar@plain{#1}}%
 }
 
-% \ubar, the counterpart of \widebar: the box less its italic correction,
-% shifted left by half of it, \blanket@ubarraise closer than \underline.
+% \ubar, the counterpart of \widebar: the box less its italic correction and,
+% as \widebar does, a tenth of its width at each end; shifted left by half
+% the italic correction, \blanket@ubarraise closer than \underline.
 \newdimen\blanket@ubarraise
 \blanket@ubarraise=0.6pt
 \newcommand{\blanket@ubar}[2]{%
   \setbox\z@\hbox{$\m@th#1{#2}_{}$}%
   \setbox\tw@\hbox{$\m@th#1{#2}{}_{}$}%
   \dimen@\dimexpr(\wd\tw@-\wd\z@)/2\relax % half the italic correction
+  % each end loses width/10 - italic/3, as \widebar trims its bar
+  \@tempdima\dimexpr(\wd\tw@-\scriptspace)/10-2\dimen@/3\relax
+  \ifdim\@tempdima<\z@ \@tempdima\z@\fi
   \setbox\@tempboxa\hbox{$\m@th#1#2$}%
   \dp\@tempboxa\dimexpr\dp\@tempboxa-\blanket@ubarraise\relax
   \ifdim\dp\@tempboxa<\z@ \dp\@tempboxa\z@\fi
-  \kern-\dimen@
-  \underline{\hbox to \dimexpr\wd\@tempboxa-2\dimen@\relax{\kern\dimen@\box\@tempboxa\hss}}%
-  \kern3\dimen@
+  \kern\dimexpr\@tempdima-\dimen@\relax
+  \underline{\hbox to \dimexpr\wd\@tempboxa-2\dimen@-2\@tempdima\relax{\kern\dimexpr\dimen@-\@tempdima\relax\box\@tempboxa\hss}}%
+  \kern\dimexpr3\dimen@+\@tempdima\relax
 }
 \NewDocumentCommand{\ubar}{m}{{\mathpalette\blanket@ubar{#1}}}
 
