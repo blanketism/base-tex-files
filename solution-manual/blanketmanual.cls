@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{blanketmanual}[2026/12/11 v1.1 Solutions manual class]
+\ProvidesClass{blanketmanual}
 
 % Options
 
